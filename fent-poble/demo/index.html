@@ -1,0 +1,1184 @@
+<!doctype html><html lang="ca"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fent poble · Riuclar (demo)</title>
+<meta name="description" content="Demostració de Fent poble: la web de balanç de mandat per a grups municipals. Poble i dades ficticis.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://davidgc.cat/fent-poble/demo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:url" content="https://davidgc.cat/fent-poble/demo/">
+<meta property="og:site_name" content="DavidGC">
+<meta property="og:title" content="Fent poble · Riuclar (demo)">
+<meta property="og:description" content="Demostració de Fent poble: la web de balanç de mandat per a grups municipals. Poble i dades ficticis.">
+<meta property="og:image" content="https://davidgc.cat/fent-poble/demo/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fent poble: balanç del mandat 2023-2027. Demo amb el poble fictici de Riuclar.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Demostració de Fent poble, una web de balanç de mandat municipal per a un poble fictici, Riuclar. Mostra les actuacions fetes amb fotos, els projectes en marxa i el grau de compliment del programa electoral, amb filtres per àmbit i any. Té un aspecte de cartell de campanya, amb titulars condensats i targetes il·lustrades.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style id="css">/* Fent poble · demo skin. Condensed heavy headlines over black, a blue accent (--orange keeps its name for compatibility),
+   yellow as a second accent and a pale sky box behind the logo. */
+:root{
+  --bg:#f6f1eb; --surface:#ffffff; --sunk:#efe6dc; --line:#e2d5c7;
+  --fg:#141414; --muted:#5f554d;
+  --orange:#1d5fb8; --brand:#1d5fb8; --brand-ink:#ffffff; --brand-2:#174d96;
+  --yellow:#f2c230; --sand:#d6e6f5; --ink:#141414;
+  --btn-bg:#141414; --btn-fg:#ffffff;
+  --accent-soft:#dce8f7; --danger:#b3261e; --scrim:rgba(14,12,10,.88);
+  --st-feta:#2f8a45; --st-parcial:#c08a00; --st-encurs:#2c6fb0; --st-nofeta:#c23b22; --info-bg:#dce8f7; --info-fg:#174d96;
+  --display:"Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body:"Archivo", "Segoe UI", system-ui, sans-serif;
+  --mono:ui-monospace, Menlo, Consolas, monospace;
+  --r:4px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121110; --surface:#1c1a18; --sunk:#26221f; --line:#3a332d;
+  --fg:#f3ede7; --muted:#b3a69a; --brand-2:#8bb8f0;
+  --btn-bg:#f3ede7; --btn-fg:#141414;
+  --accent-soft:#17283f; --danger:#f08a82; --scrim:rgba(0,0,0,.9);
+  --st-feta:#4cc06c; --st-parcial:#e2b04a; --st-encurs:#62a6e6; --st-nofeta:#ec7a66; --info-bg:#17283f; --info-fg:#a9cbf5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121110; --surface:#1c1a18; --sunk:#26221f; --line:#3a332d;
+  --fg:#f3ede7; --muted:#b3a69a; --brand-2:#8bb8f0;
+  --btn-bg:#f3ede7; --btn-fg:#141414;
+  --accent-soft:#17283f; --danger:#f08a82; --scrim:rgba(0,0,0,.9);
+  --st-feta:#4cc06c; --st-parcial:#e2b04a; --st-encurs:#62a6e6; --st-nofeta:#ec7a66; --info-bg:#17283f; --info-fg:#a9cbf5; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+a{color:var(--brand-2);font-weight:600}
+.cond{font-family:var(--display);font-stretch:68%;font-weight:800;letter-spacing:-.005em}
+
+/* ---------- Top bar (logo) ---------- */
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;justify-self:end;margin-bottom:-6px}
+.hbtn{background:transparent;border:2px solid #fff;color:#fff;border-radius:var(--r);padding:6px 12px;font-weight:700;font-size:14px}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+.hbtn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:#141414;color:#fff;overflow:hidden;isolation:isolate}
+.heroimg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.92) 0%,rgba(14,12,10,.72) 55%,rgba(14,12,10,.45) 100%)}
+.hero .wrap{padding-block:40px 30px;display:grid;gap:16px;justify-items:stretch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.htext{display:grid;gap:16px;justify-items:start;min-width:0}
+.logo{width:clamp(180px,22vw,260px);aspect-ratio:1;background:var(--sand);display:grid;place-items:center;padding:14px;box-shadow:8px 8px 0 var(--orange)}
+.logo:empty{display:none}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.hero.withimg .wrap{padding-top:64px}
+.kicker{background:var(--orange);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;line-height:1.2}
+.hero h1{margin:0;font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(56px,11vw,124px);line-height:.86;letter-spacing:-.01em;text-transform:none;max-width:14ch;text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lead{margin:0;font-size:clamp(17px,1.9vw,20px);line-height:1.45;max-width:58ch;color:#efe8e2}
+.sign{margin:2px 0 0;display:inline-grid;background:var(--orange);color:#fff;padding:7px 12px 8px;line-height:1.15}
+.sign b{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:19px}
+.sign span{font-weight:600;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%;margin-top:14px;background:rgba(255,255,255,.12)}
+.stat{background:#141414;border:0;color:#fff;text-align:left;padding:16px 16px 18px;display:grid;gap:6px;align-content:start;position:relative}
+.hero.withimg .stat{background:rgba(14,12,10,.78)}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:transparent;transition:background .15s}
+.stat:hover::before{background:rgba(233,197,7,.5)}
+.stat[aria-pressed="true"]::before{background:var(--yellow)}
+.stat b{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(44px,6vw,68px);line-height:.9;color:#fff;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.55em;color:var(--orange);margin-left:2px}
+.stat span{font-weight:600;font-size:14.5px;color:#d9d0c8;text-transform:uppercase;letter-spacing:.05em;line-height:1.25}
+
+/* ---------- Bars under hero ---------- */
+.demo{background:var(--yellow);color:#141414;font-size:13.5px}
+.demo .wrap{padding-block:8px}
+.adminbar{background:var(--fg);color:var(--bg);font-size:14px}
+.adminbar .wrap{padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adminbar span{flex:1;min-width:200px}
+.adminbar .btn{border-color:transparent}
+.adminbar .btn.primary{background:var(--orange);color:#fff}
+
+main .wrap{padding-block:26px 64px;display:grid;gap:18px}
+
+/* ---------- Controls ---------- */
+label.f{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted);min-width:0;text-transform:uppercase;letter-spacing:.04em}
+label.f .hint{text-transform:none;letter-spacing:0;font-weight:500}
+.inp{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:8px 10px;font-size:15px;min-width:0;text-transform:none;letter-spacing:0;font-weight:400;color:var(--fg)}
+.inp:focus{border-color:var(--fg);outline:none}
+textarea.inp{resize:vertical;min-height:96px;line-height:1.45}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r);padding:8px 14px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn.primary:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.danger{color:var(--danger)}
+.btn.danger-fill{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.row-end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.status{font-size:13.5px;color:var(--muted);margin-right:auto}
+.status.err{color:var(--danger)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--fg);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;padding:12px 16px 10px;font-family:var(--display);font-stretch:72%;font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.01em;color:var(--muted);white-space:nowrap;display:inline-flex;gap:8px;align-items:center;line-height:1}
+.tab .n{font-family:var(--body);font-stretch:100%;font-size:12px;font-weight:700;background:var(--sunk);color:var(--muted);padding:2px 7px;letter-spacing:0}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.tab[aria-selected="true"] .n{background:var(--orange);color:#fff}
+
+/* ---------- Filters ---------- */
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#fToggle{padding:9px 14px}
+#fToggle .chev{transition:transform .15s;font-size:12px;color:var(--muted)}
+#fToggle[aria-expanded="true"]{border-color:var(--fg)}
+#fToggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fbadge{background:var(--orange);color:#fff;font-size:11.5px;font-weight:700;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+.filters{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:12px}
+.range,.sortbox{display:flex;gap:6px}
+.range select,.sortbox select{flex:1}
+.dirbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:0 10px;font-weight:700;min-width:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.kinds{border-bottom:1px solid var(--line);padding-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:4px 10px;font-size:13.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip .n{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.8}
+.chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--btn-fg)}
+.chip svg{width:15px;height:15px}
+.years{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding-bottom:2px}
+.yr{flex:1;min-width:64px;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 10px;display:grid;gap:6px;text-align:left}
+.yr .bar{height:6px;background:var(--sunk);overflow:hidden}
+.yr .bar i{display:block;height:100%;background:var(--orange)}
+.yr b{font-family:var(--display);font-stretch:70%;font-weight:800;font-size:22px;line-height:1}
+.yr span{font-size:12px;color:var(--muted)}
+.yr[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:3px;gap:2px}
+.seg button{border:none;background:none;border-radius:2px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.seg button svg{width:16px;height:16px}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg)}
+
+.resbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.resbar h2{margin:0;font-family:var(--display);font-stretch:68%;font-weight:900;font-size:clamp(30px,4vw,40px);line-height:1;text-transform:uppercase}
+.count{color:var(--muted);font-size:14px;font-weight:600}
+
+/* ---------- List layout ---------- */
+.list{display:grid;gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.item{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start;background:var(--surface);border-left:4px solid var(--orange);border-radius:var(--r);padding:14px 16px;min-width:0}
+.date{border-right:1px solid var(--line);padding-right:12px;text-align:center;font-variant-numeric:tabular-nums}
+.date .m{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.date .y{font-family:var(--display);font-stretch:68%;font-weight:900;font-size:30px;line-height:1}
+.date .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.body{min-width:0;display:grid;gap:6px}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.top > div{min-width:0;flex:1;display:grid;gap:3px}
+.body h3{margin:0;font-family:var(--display);font-stretch:80%;font-size:21px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.desc{margin:0;color:var(--muted);font-size:15px;max-width:72ch;overflow-wrap:anywhere;white-space:pre-line}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.cat{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--fg)}
+.cat .dot{width:9px;height:9px;border-radius:50%}
+.tag{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:0 5px}
+.admin-acts{display:flex;gap:6px;flex-wrap:wrap}
+.media{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.media .btn{white-space:normal;max-width:100%;text-align:left;overflow-wrap:anywhere}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.thumb{position:relative;width:96px;height:68px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);padding:0;background:var(--sunk)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:15px}
+.vtile{display:inline-flex;align-items:center;gap:8px}
+.vtile svg{width:16px;height:16px;flex:none}
+
+/* ---------- Card layout ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;list-style:none;margin:14px 0 0;padding:0}
+.poster{background:var(--surface);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0;box-shadow:0 1px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.poster:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pimg{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--sunk);overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pph{width:100%;height:100%;background:#141414;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;line-height:1;border-bottom:6px solid var(--c)}
+.pph .pd{font-family:var(--display);font-stretch:62%;font-size:64px;font-weight:900;line-height:.85;color:var(--orange)}
+.pph .pm{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-top:6px}
+.pcat{position:absolute;top:0;left:0;max-width:100%;background:var(--orange);color:#fff;padding:4px 9px;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.04em}
+.pcat i{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
+.pex{position:absolute;bottom:8px;right:8px;font-family:var(--mono);font-size:10.5px;background:rgba(0,0,0,.65);color:#fff;padding:1px 6px}
+.pbody{padding:12px 14px 14px;display:grid;gap:5px;align-content:start;flex:1;min-width:0}
+.pwhen{font-size:12px;font-weight:800;color:var(--brand-2);text-transform:uppercase;letter-spacing:.06em}
+.pwhen.ini{color:var(--info-fg)}
+.pbody h3{margin:0;font-family:var(--display);font-stretch:78%;font-weight:800;font-size:20px;line-height:1.1;overflow-wrap:anywhere}
+.pdesc{margin:0;color:var(--muted);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{font-size:13px;color:var(--muted);display:flex;gap:2px 10px;flex-wrap:wrap}
+.pmeta span{display:inline-flex;gap:4px;align-items:center}
+.pmeta svg{width:13px;height:13px}
+.pedit{margin:0 14px 14px}
+
+/* ---------- Status pills ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:2px 9px;white-space:nowrap;border-radius:var(--r)}
+.pill.info{background:var(--info-bg);color:var(--info-fg)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.info::before{display:none}
+.est-feta{--c:var(--st-feta)}.est-parcial{--c:var(--st-parcial)}.est-encurs{--c:var(--st-encurs)}.est-nofeta{--c:var(--st-nofeta)}.est-none{--c:var(--muted)}
+.dot[class*="est-"],.pbar i{background:var(--c)}
+.pill[class*="est-"]{color:var(--c);border:1.5px solid var(--c);background:var(--surface)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+
+/* ---------- Programa ---------- */
+.psum{background:#141414;color:#fff;border-radius:var(--r);padding:18px;display:grid;gap:12px;margin-top:14px}
+.psum-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.psum-h b{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:64px;line-height:.9;color:var(--orange)}
+.psum-h span{color:#d9d0c8;font-weight:600;font-size:16px}
+.pbar{display:flex;height:14px;overflow:hidden;gap:2px;background:#2b2725}
+.plegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:#d9d0c8}
+.plegend span{display:inline-flex;gap:6px;align-items:center}
+.plegend b{color:#fff;font-variant-numeric:tabular-nums}
+.tblwrap{margin-top:12px;background:var(--surface);border-radius:var(--r);overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.ptable th{text-align:left;font-family:var(--display);font-stretch:75%;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--bg);padding:12px 14px;background:var(--fg)}
+.ptable td{vertical-align:top;padding:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
+.ptable tr:last-child td{border-bottom:none}
+.ptable th:nth-child(1),.ptable td:nth-child(1){width:34%}
+.ptable td:nth-child(1){white-space:normal}
+.ptable td:nth-child(3){color:var(--muted)}
+.pcell{display:grid;gap:8px;align-content:start}
+.pcell .pill{justify-self:start}
+.prop{font-weight:700;line-height:1.35;white-space:pre-line}
+
+/* ---------- Empty, toast, footer ---------- */
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--r);padding:36px 16px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--fg);margin:0 0 4px;font-family:var(--display);font-stretch:72%;font-weight:800;font-size:24px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;font-weight:700;font-size:14px;z-index:60;max-width:calc(100% - 32px)}
+footer{background:#141414;color:#fff;border-top:6px solid var(--orange)}
+footer .wrap{padding-block:26px 30px;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+
+/* ---------- Overlay: PDF, gallery, video, editor, detail ---------- */
+.ov{position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.ovbox{flex:1;min-height:0;display:flex;flex-direction:column;max-width:1100px;width:100%;margin:0 auto}
+.ovbar{display:flex;align-items:center;gap:10px;background:#141414;color:#fff;border-top:4px solid var(--orange);padding:10px 14px}
+.ovbar h2{flex:1;min-width:0;margin:0;font-family:var(--display);font-stretch:78%;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovbar .btn{border:none;background:#fff;color:#141414}
+.ovbody{flex:1;min-height:0;overflow:auto;background:var(--sunk);padding:16px}
+.pages{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pages canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.vmsg{color:var(--muted);padding:40px 0;text-align:center}
+.lb{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.lbstage{position:relative;min-height:0;display:grid;place-items:center}
+.lbstage img{max-width:100%;max-height:100%;object-fit:contain;background:#000}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;background:var(--orange);color:#fff;font-size:22px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lbnav.prev{left:8px}.lbnav.next{right:8px}
+.lbcap{display:flex;justify-content:space-between;gap:12px;color:var(--fg);font-size:14px;flex-wrap:wrap}
+.lbcap span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.lbthumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.lbthumbs .thumb{width:72px;height:50px;flex:none}
+.lbthumbs .thumb[aria-current="true"]{outline:3px solid var(--orange);outline-offset:-3px}
+.vplayer{display:grid;place-items:center;height:100%}
+.vplayer video{max-width:100%;max-height:100%;background:#000}
+.detail{display:grid;gap:10px;max-width:820px;margin:0 auto;background:var(--surface);border-radius:var(--r);padding:18px}
+.dhero{width:100%;max-height:420px;object-fit:cover}
+.dtitle{margin:0;font-family:var(--display);font-stretch:68%;font-weight:900;font-size:clamp(32px,5vw,44px);line-height:.95;text-wrap:balance}
+.dtext{font-size:16px;color:var(--fg)}
+.ed{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.ed section{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px}
+.ed h3{margin:0;font-size:15px}
+.ed .hint{font-size:12.5px;color:var(--muted);margin:0}
+.grid4{display:grid;grid-template-columns:2fr 1.4fr .9fr .8fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flist{display:grid;gap:8px}
+.frow2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:8px}
+.frow2 .ic{width:56px;height:40px;overflow:hidden;background:var(--sunk);display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.frow2 .ic img{width:100%;height:100%;object-fit:cover}
+.frow2 .nm{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.addrow label.f{flex:1;min-width:180px}
+.edfoot{position:sticky;bottom:-16px;background:var(--sunk);padding-block:12px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .frow{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .ptable thead{display:none}
+  .ptable,.ptable tbody,.ptable tr{display:block}
+  .ptable tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .ptable td{display:block;width:auto!important;border:none;padding:8px 14px}
+  .ptable td:nth-child(n+2)::before{content:attr(data-h);display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);margin-bottom:2px}
+}
+@media (max-width:640px){
+  .hgrid{grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:start}
+  .logo{width:112px;padding:8px;box-shadow:5px 5px 0 var(--orange)}
+  .hero .wrap{padding-block:28px 22px;gap:14px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat{padding:12px 10px 14px}
+  .stat span{font-size:11.5px;letter-spacing:.03em}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pdesc{-webkit-line-clamp:2}
+  .pph .pd{font-size:46px}.pph{padding:10px}
+  .pbody{padding:9px 10px 11px}.pbody h3{font-size:17px}
+  .seg button{padding:6px 9px}
+  .tab{padding:10px 10px 8px;font-size:18px}
+}
+@media (max-width:560px){
+  .frow,.grid4,.grid2{grid-template-columns:1fr}
+  .item{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px}
+  .date .y{font-size:24px}
+  .thumb{width:76px;height:54px}
+}
+@media (max-width:360px){.pgrid{grid-template-columns:1fr}.stat b{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{border-bottom:6px solid var(--orange)}
+@media (max-width:640px){
+  .hero h1{font-size:76px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  .tab{white-space:normal;justify-content:center;text-align:center;font-size:17px;padding:10px 4px 8px;line-height:1.05}
+  .tab .n{display:none}
+  .fbar{flex-wrap:nowrap}
+  #fToggle{padding:8px 10px;font-size:13.5px}
+  .seg button{font-size:13px;padding:5px 8px}
+}
+
+/* Town filter (only shown when there is more than one town) */
+.pobles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pseg{display:inline-flex;border:2px solid var(--fg);border-radius:var(--r);overflow:hidden;max-width:100%}
+.pseg button{border:none;background:var(--surface);color:var(--fg);padding:8px 16px;font-family:var(--display);font-stretch:78%;font-weight:800;font-size:17px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.pseg button+button{border-left:2px solid var(--fg)}
+.pseg button:hover{background:var(--sunk)}
+.pseg button[aria-pressed="true"]{background:var(--orange);color:#fff}
+.ptag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--fg);color:var(--bg);padding:1px 7px;border-radius:2px;white-space:nowrap}
+.pmeta .ptag{margin-right:2px}
+@media (max-width:640px){
+  .pobles{gap:6px}
+  .plbl{display:none}
+  .pseg{display:grid;grid-template-columns:auto 1fr auto;width:100%}
+  .pseg button{padding:9px 8px;font-size:15px}
+}
+@media (max-width:640px){
+  .htext{display:contents}
+  .hgrid{grid-template-columns:minmax(0,1fr) 96px;grid-template-areas:"k logo" "t logo" "l l" "s s";gap:12px 14px;align-items:start}
+  .kicker{grid-area:k;justify-self:start;font-size:11.5px}
+  .hero h1{grid-area:t;font-size:64px}
+  .lead{grid-area:l}
+  .sign{grid-area:s;justify-self:start}
+  .logo{grid-area:logo;width:96px;padding:7px}
+}
+
+/* Photo sizing fixes (mobile): full photo always visible */
+.lb{grid-template-columns:minmax(0,1fr)}
+.lbstage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+.lbstage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.dhero{display:block;width:100%;height:auto;max-height:min(58vh,520px);object-fit:contain;background:#141414;cursor:zoom-in}
+.strip .thumb{cursor:zoom-in}
+@media (max-width:640px){
+  .ovbody{padding:8px}
+  .detail{padding:12px}
+  .lbnav{width:40px;height:40px;font-size:20px}
+  .lbthumbs .thumb{width:60px;height:42px}
+}
+
+/* Tabs as main menu with their figure */
+.tab .n{font-size:14px;padding:3px 8px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .tab{flex-direction:column;gap:5px}
+  .tab .n{display:inline-block;font-size:13px;padding:2px 7px}
+}
+@media (max-width:640px){.tab{font-size:15.5px;padding:10px 2px 8px}}
+
+/* Proposals (Google Form) */
+.heroprop{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;font-family:var(--display);font-stretch:78%;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.02em;padding:10px 16px;border-radius:var(--r)}
+.heroprop:hover{background:#fff;color:#141414}
+.heroprop svg,.propbtn svg{width:16px;height:16px}
+.propband{background:var(--orange);color:#fff}
+.propband .wrap{padding-block:34px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.proptext{display:grid;gap:10px;justify-items:start;max-width:62ch}
+.propband .kicker{background:#141414}
+.propband h2{margin:0;font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(40px,6vw,64px);line-height:.9;text-transform:uppercase}
+.propband h2 em{font-style:normal;color:#141414}
+.propband p{margin:0;font-size:17px;line-height:1.45}
+.propbtn{background:#141414;border-color:#141414;color:#fff;font-size:16px;padding:12px 18px}
+.propbtn:hover{background:#fff;border-color:#fff;color:#141414}
+footer{border-top-color:#141414}
+.proptext .kicker{grid-area:auto}
+@media (max-width:640px){
+  .hgrid{grid-template-areas:"k logo" "t logo" "l l" "p p" "s s"}
+  .heroprop{grid-area:p;justify-self:start;font-size:16px;padding:9px 14px}
+  .propband .wrap{padding-block:28px}
+}
+
+/* Section headers (grouped by àmbit) */
+.secthead{grid-column:1/-1;list-style:none;display:flex;align-items:baseline;gap:12px;margin:18px 0 2px;padding:0 0 6px;border-bottom:3px solid var(--c,var(--orange))}
+.secthead:first-child{margin-top:4px}
+.secthead h3{margin:0;font-family:var(--display);font-stretch:68%;font-weight:900;font-size:clamp(24px,3vw,30px);line-height:1;text-transform:uppercase;color:var(--fg)}
+.secthead span{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.grouped .pcat{display:none}
+.grouped .item .cat{display:none}
+
+/* Àmbit presentation text */
+.sectdesc{grid-column:1/-1;list-style:none;margin:-2px 0 6px;color:var(--muted);font-size:15px;line-height:1.45;max-width:80ch}
+.ptable tr.pgroup td{background:var(--sunk);border-left:5px solid var(--c);padding:14px 14px 12px;white-space:normal}
+.pgh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pgh b{font-family:var(--display);font-stretch:70%;font-weight:900;font-size:22px;text-transform:uppercase;line-height:1}
+.pgh span{font-size:13px;font-weight:700;color:var(--muted)}
+.pgroup p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:90ch}
+@media (max-width:720px){.ptable tr.pgroup{padding:0;border-bottom:none}.ptable tr.pgroup td{padding:12px 14px}}
+
+.ptable .pcell .cat{display:none}
+
+/* Programa ↔ actuacions */
+.plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plink{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:3px 10px 3px 3px;font-size:13px;font-weight:700;text-align:left;color:var(--fg)}
+.plink:hover{border-color:var(--fg)}
+.plink img,.plink i{width:44px;height:32px;object-fit:cover;flex:none;border-radius:2px;background:var(--sunk)}
+.plink span{overflow-wrap:anywhere;line-height:1.2}
+.dprops{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.dprops h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dprops p{margin:0;font-weight:600;line-height:1.35}
+select[multiple].inp{padding:4px}
+
+/* Detail navigation (prev/next, swipe) */
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.dnav span{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Àmbit dropdown next to filters */
+.fbar{min-width:0}
+.ambsel{width:auto;max-width:100%;flex:0 1 330px;min-width:0;padding:8px 10px;font-weight:700;font-size:14px;border-width:1.5px;cursor:pointer;text-overflow:ellipsis}
+.ambsel.on{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+@media (max-width:640px){.fbar{flex-wrap:wrap}.ambsel{flex:1 1 150px;font-size:13.5px;padding:8px}}
+
+/* ---------- Poble switch under the logo ---------- */
+.hside{display:grid;gap:16px;justify-items:stretch;width:clamp(180px,22vw,260px)}
+.hside .logo{width:100%}
+.hero .pseg{display:grid;grid-template-columns:1fr 1fr;border:2px solid #fff;border-radius:var(--r);overflow:hidden;width:100%;background:transparent}
+.hero .pseg button{background:transparent;color:#fff;border:none;padding:10px 8px;font-family:var(--display);font-stretch:72%;font-weight:800;font-size:17px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;text-align:center}
+.hero .pseg button+button{border-left:2px solid #fff}
+.hero .pseg button:hover{background:rgba(255,255,255,.12)}
+.hero .pseg button[aria-pressed="true"]{background:var(--orange);color:#fff}
+@media (max-width:640px){
+  .hside{display:contents}
+  .hgrid{grid-template-areas:"k logo" "t logo" "pb pb" "l l" "p p" "s s"}
+  .hero .pseg{grid-area:pb}
+  .hero .pseg button{font-size:16px;padding:11px 6px}
+}
+
+/* ---------- Featured entry per àmbit ---------- */
+.ftag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--yellow);color:#141414;padding:1px 7px;border-radius:2px}
+.secthead .seeall{margin-left:auto;background:none;border:none;padding:0;font-weight:800;font-size:13.5px;color:var(--brand-2);white-space:nowrap}
+.secthead .seeall:hover{text-decoration:underline}
+.pgrid.mag{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.pgrid.mag .poster:not(.feat) .pbody h3{font-size:17px}
+.pgrid.mag .poster:not(.feat) .pdesc{-webkit-line-clamp:2;font-size:13.5px}
+.pgrid .poster.feat{grid-column:1/-1;flex-direction:row;min-height:320px}
+.poster.feat .pimg{flex:0 0 58%;aspect-ratio:auto;min-height:320px}
+.poster.feat .pbody{padding:22px 24px;gap:10px;align-content:center}
+.poster.feat .pbody h3{font-family:var(--display);font-stretch:66%;font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:.98}
+.poster.feat .pdesc{-webkit-line-clamp:7;font-size:16px;line-height:1.5;color:var(--fg)}
+.poster.feat .pwhen{font-size:13px}
+.poster.feat .pedit{margin:0 24px 22px}
+.poster.feat{position:relative;box-shadow:0 2px 0 var(--line);border-top:5px solid var(--orange)}
+.list.mag .item.feat{border-left-width:8px;padding:20px 22px}
+.list.mag .item.feat h3{font-size:clamp(26px,3vw,34px);font-stretch:66%;font-weight:900;line-height:1}
+.list.mag .item.feat .thumb{width:170px;height:118px}
+.list.mag .item.feat .desc{color:var(--fg);font-size:16px}
+@media (max-width:720px){
+  .pgrid .poster.feat{flex-direction:column;min-height:0}
+  .poster.feat .pimg{flex:none;aspect-ratio:4/3;min-height:0}
+  .poster.feat .pbody{padding:14px 14px 16px}
+  .poster.feat .pedit{margin:0 14px 14px}
+  .list.mag .item.feat .thumb{width:120px;height:84px}
+}
+@media (max-width:640px){.pgrid.mag{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--fg);cursor:pointer}
+label.chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--orange)}
+.poster.feat .pimg{position:relative;min-height:340px}
+.poster.feat .pimg img,.poster.feat .pimg .pph{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:720px){.poster.feat .pimg{min-height:0;aspect-ratio:4/3}}
+</style>
+<div id="root"></div>
+<script type="application/json" id="estat">{"config": {"titol": "Fent *poble*", "intro": "Quatre anys de feina, obra a obra. Aquí trobaràs el que hem fet, el que tenim en marxa i com hem complert el programa que vam presentar el 2023.", "demo": true, "poble": "Riuclar", "logo": "img/logo.svg", "worker": "", "kicker": "Riuclar · Mandat 2023 – 2027", "peu": "Balanç del mandat 2023 – 2027 · Riuclar · Versió de demostració amb dades fictícies", "portada": "img/portada.jpg", "signNom": "Laia Comas Vidal", "signCarrec": "Alcaldessa de Riuclar", "formUrl": "", "respostesUrl": "", "ambits": {"Urbanisme, habitatge i seguretat ciutadana": "Carrers i voreres més amables, una travessia més segura, habitatge per als joves del poble i un espai públic pensat per caminar-hi.", "Esports i salut": "El pavelló i les pistes, el suport als clubs, una xarxa de camins per fer esport i la salut de tothom.", "Cultura": "La biblioteca, el casal, les festes i el patrimoni, i el suport a les entitats que donen vida al poble.", "Promoció econòmica, comerç i turisme": "Comerç de proximitat, el polígon i el castell com a motor de visitants.", "Educació": "De l'escola bressol a l'institut, i un poble que educa més enllà de l'aula.", "Govern obert, participació i comunicació": "Un Ajuntament que s'explica i escolta: plens en directe, pressupostos participatius i reunions als barris.", "Gent gran i atenció a les persones": "Activitats i un espai propi per a la gent gran, i suport a qui més ho necessita.", "Igualtat i feminismes": "Igualtat en la programació, carrers amb noms de dones i un 8 de Març de tot el poble.", "Hisenda i transparència": "Comptes clars, impostos justos i totes les subvencions possibles per invertir més.", "Medi ambient, transició energètica i benestar animal": "Reciclar millor, energia solar als equipaments, estalvi d'aigua i un riu net.", "Joventut": "Un espai jove obert, primera feina i més veu per als joves a la vida del poble."}}, "items": [{"id": "a01", "seccio": "fet", "titol": "Nova urbanització del carrer Major", "categoria": "Urbanisme, habitatge i seguretat ciutadana", "descripcio": "Hem renovat el carrer Major de punta a punta: plataforma única, voreres amples, arbrat nou i enllumenat LED. Ara és un carrer per passejar i per al comerç.\nL'obra es va fer en tres fases per no tallar mai el pas als veïns.", "mes": 6, "any": 2024, "fotos": [{"src": "img/a01-1.jpg", "mini": "img/a01-1-m.jpg", "peu": "El carrer Major un cop acabat"}, {"src": "img/a01-2.jpg", "mini": "img/a01-2-m.jpg", "peu": "Tram de la plaça de l'Església"}, {"src": "img/a01-3.jpg", "mini": "img/a01-3-m.jpg", "peu": "Arribada a la plaça"}], "docs": [], "videos": [], "destacada": true}, {"id": "a02", "seccio": "fet", "titol": "Camí escolar segur", "categoria": "Urbanisme, habitatge i seguretat ciutadana", "descripcio": "Passos elevats, senyalització i un recorregut marcat perquè els infants puguin anar a peu a l'escola Els Pins.", "mes": 9, "any": 2023, "fotos": [{"src": "img/a02-1.jpg", "mini": "img/a02-1-m.jpg", "peu": "Pas elevat davant de l'escola"}], "docs": [], "videos": []}, {"id": "a03", "seccio": "fet", "titol": "Reforma de la plaça de la Font", "categoria": "Urbanisme, habitatge i seguretat ciutadana", "descripcio": "Més ombra, bancs nous, una font restaurada i el paviment adaptat a persones amb mobilitat reduïda.", "mes": 4, "any": 2025, "fotos": [{"src": "img/a03-1.jpg", "mini": "img/a03-1-m.jpg", "peu": "La plaça de la Font reformada"}, {"src": "img/a03-2.jpg", "mini": "img/a03-2-m.jpg", "peu": "Al vespre"}], "docs": [], "videos": []}, {"id": "a04", "seccio": "fet", "titol": "Coberta i pista exterior del pavelló", "categoria": "Esports i salut", "descripcio": "Hem canviat la coberta del pavelló, que tenia goteres des de feia anys, i hem fet una pista exterior nova per a bàsquet i futbol sala.", "mes": 3, "any": 2024, "fotos": [{"src": "img/a04-1.jpg", "mini": "img/a04-1-m.jpg", "peu": "El pavelló amb la coberta nova"}, {"src": "img/a04-2.jpg", "mini": "img/a04-2-m.jpg", "peu": "Primer partit a la pista exterior"}], "docs": [], "videos": [], "destacada": true}, {"id": "a05", "seccio": "fet", "titol": "Xarxa de camins saludables", "categoria": "Esports i salut", "descripcio": "Tres rutes senyalitzades de 3, 6 i 10 km per caminar i córrer, amb punts d'informació i un mapa a la web.", "mes": 10, "any": 2024, "fotos": [{"src": "img/a05-1.jpg", "mini": "img/a05-1-m.jpg", "peu": "Ruta del riu"}, {"src": "img/a05-2.jpg", "mini": "img/a05-2-m.jpg", "peu": "Ruta de les vinyes"}], "docs": [], "videos": []}, {"id": "a06", "seccio": "fet", "titol": "Ajudes als clubs esportius", "categoria": "Esports i salut", "descripcio": "Nova convocatòria de subvencions amb criteris públics: es valoren els equips femenins i l'esport inclusiu.", "mes": 2, "any": 2025, "fotos": [], "docs": [], "videos": []}, {"id": "a07", "seccio": "fet", "titol": "Ampliació de la biblioteca", "categoria": "Cultura", "descripcio": "La biblioteca guanya una sala d'estudi oberta fins a les 10 del vespre en època d'exàmens i un racó infantil nou.", "mes": 11, "any": 2024, "fotos": [{"src": "img/a07-1.jpg", "mini": "img/a07-1-m.jpg", "peu": "La façana de la biblioteca"}, {"src": "img/a07-2.jpg", "mini": "img/a07-2-m.jpg", "peu": "Sala d'estudi"}], "docs": [], "videos": [], "destacada": true}, {"id": "a08", "seccio": "fet", "titol": "Festa Major amb més entitats", "categoria": "Cultura", "descripcio": "Una Festa Major preparada amb una comissió oberta: 14 entitats hi van participar i va haver-hi activitats per a totes les edats.", "mes": 8, "any": 2025, "fotos": [{"src": "img/a08-1.jpg", "mini": "img/a08-1-m.jpg", "peu": "Concert a la plaça"}, {"src": "img/a08-2.jpg", "mini": "img/a08-2-m.jpg", "peu": "Ball de nit"}], "docs": [], "videos": []}, {"id": "a09", "seccio": "fet", "titol": "Restauració de la torre del castell", "categoria": "Cultura", "descripcio": "Hem consolidat la torre del castell amb una subvenció de la Diputació i ara s'hi pot pujar amb visites guiades.", "mes": 5, "any": 2025, "fotos": [{"src": "img/a09-1.jpg", "mini": "img/a09-1-m.jpg", "peu": "La torre consolidada"}, {"src": "img/a09-2.jpg", "mini": "img/a09-2-m.jpg", "peu": "Camí d'accés"}], "docs": [], "videos": []}, {"id": "a10", "seccio": "fet", "titol": "Mercat de productors locals", "categoria": "Promoció econòmica, comerç i turisme", "descripcio": "Cada primer dissabte de mes, a la plaça, productors de la comarca venen directament a la gent del poble.", "mes": 4, "any": 2024, "fotos": [{"src": "img/a10-1.jpg", "mini": "img/a10-1-m.jpg", "peu": "El primer mercat"}], "docs": [], "videos": [], "destacada": true}, {"id": "a11", "seccio": "fet", "titol": "Ruta turística del castell i el riu", "categoria": "Promoció econòmica, comerç i turisme", "descripcio": "Una ruta senyalitzada que uneix el nucli antic, el castell i la passera del riu, amb informació en quatre idiomes.", "mes": 6, "any": 2025, "fotos": [{"src": "img/a11-1.jpg", "mini": "img/a11-1-m.jpg", "peu": "La passera del riu"}, {"src": "img/a11-2.jpg", "mini": "img/a11-2-m.jpg", "peu": "Vista des del camí"}], "docs": [], "videos": []}, {"id": "a12", "seccio": "fet", "titol": "Ampliació del pati de l'escola Els Pins", "categoria": "Educació", "descripcio": "Un pati més verd, amb zones d'ombra, un hort escolar i jocs nous, dissenyat amb l'alumnat.", "mes": 9, "any": 2024, "fotos": [{"src": "img/a12-1.jpg", "mini": "img/a12-1-m.jpg", "peu": "El pati nou"}, {"src": "img/a12-2.jpg", "mini": "img/a12-2-m.jpg", "peu": "L'hort de l'escola"}], "docs": [], "videos": [], "destacada": true}, {"id": "a13", "seccio": "fet", "titol": "Casal d'estiu amb beques", "categoria": "Educació", "descripcio": "Places per a tots els infants que ho van demanar i beques segons renda perquè ningú se'n quedi fora.", "mes": 7, "any": 2023, "fotos": [{"src": "img/a13-1.jpg", "mini": "img/a13-1-m.jpg", "peu": "Activitats al parc"}], "docs": [], "videos": []}, {"id": "a14", "seccio": "fet", "titol": "Plens en directe i pressupostos participatius", "categoria": "Govern obert, participació i comunicació", "descripcio": "Tots els plens es retransmeten en directe. El 2025 els veïns van decidir com invertir 60.000 euros del pressupost.", "mes": 1, "any": 2024, "fotos": [{"src": "img/a14-1.jpg", "mini": "img/a14-1-m.jpg", "peu": "Sessió de pressupostos participatius"}], "docs": [], "videos": [], "destacada": true}, {"id": "a15", "seccio": "fet", "titol": "Reunions als barris", "categoria": "Govern obert, participació i comunicació", "descripcio": "Dues trobades a l'any a cada barri per escoltar propostes i explicar què s'ha fet.", "mes": 3, "any": 2025, "fotos": [{"src": "img/a15-1.jpg", "mini": "img/a15-1-m.jpg", "peu": "Trobada al barri de la Riera"}], "docs": [], "videos": []}, {"id": "a16", "seccio": "fet", "titol": "Nou espai per a la gent gran", "categoria": "Gent gran i atenció a les persones", "descripcio": "Un local reformat a la planta baixa del casal amb activitats cada dia: gimnàstica, informàtica, cafè-tertúlia.", "mes": 10, "any": 2025, "fotos": [{"src": "img/a16-1.jpg", "mini": "img/a16-1-m.jpg", "peu": "L'entrada al nou espai"}], "docs": [], "videos": [], "destacada": true}, {"id": "a17", "seccio": "fet", "titol": "Servei d'acompanyament a domicili", "categoria": "Gent gran i atenció a les persones", "descripcio": "Voluntaris i professionals acompanyen la gent gran que viu sola a fer gestions i visites mèdiques.", "mes": 2, "any": 2024, "fotos": [], "docs": [], "videos": []}, {"id": "a18", "seccio": "fet", "titol": "Carrers amb noms de dones", "categoria": "Igualtat i feminismes", "descripcio": "Els quatre carrers nous del poble porten noms de dones rellevants de la història de Riuclar.", "mes": 3, "any": 2024, "fotos": [{"src": "img/a18-1.jpg", "mini": "img/a18-1-m.jpg", "peu": "Placa del carrer Mestra Roser Pla"}], "docs": [], "videos": [], "destacada": true}, {"id": "a19", "seccio": "fet", "titol": "Punt lila a les festes", "categoria": "Igualtat i feminismes", "descripcio": "Un punt d'informació i atenció contra les agressions masclistes a totes les festes del poble.", "mes": 8, "any": 2024, "fotos": [{"src": "img/a19-1.jpg", "mini": "img/a19-1-m.jpg", "peu": "Punt lila a la Festa Major"}], "docs": [], "videos": []}, {"id": "a20", "seccio": "fet", "titol": "Bonificacions a l'IBI per a plaques solars", "categoria": "Hisenda i transparència", "descripcio": "Fins a un 50% de descompte a l'IBI durant cinc anys per a les cases que instal·lin plaques solars.", "mes": 1, "any": 2024, "fotos": [], "docs": [], "videos": [], "destacada": true}, {"id": "a21", "seccio": "fet", "titol": "Portal de transparència", "categoria": "Hisenda i transparència", "descripcio": "Tots els contractes, factures i subvencions de l'Ajuntament es poden consultar a la web, en format obert.", "mes": 6, "any": 2024, "fotos": [{"src": "img/a21-1.jpg", "mini": "img/a21-1-m.jpg", "peu": "Presentació del portal"}], "docs": [], "videos": []}, {"id": "a22", "seccio": "fet", "titol": "Recollida porta a porta", "categoria": "Medi ambient, transició energètica i benestar animal", "descripcio": "Hem implantat el porta a porta a tot el poble: la recollida selectiva ha passat del 38% al 74% en un any.", "mes": 5, "any": 2024, "fotos": [{"src": "img/a22-1.jpg", "mini": "img/a22-1-m.jpg", "peu": "Repartiment dels cubells"}, {"src": "img/a22-2.jpg", "mini": "img/a22-2-m.jpg", "peu": "El camió de recollida"}], "docs": [], "videos": [], "destacada": true}, {"id": "a23", "seccio": "fet", "titol": "Plaques solars a l'escola i al pavelló", "categoria": "Medi ambient, transició energètica i benestar animal", "descripcio": "Dues instal·lacions fotovoltaiques que cobreixen bona part del consum dels dos edificis.", "mes": 11, "any": 2023, "fotos": [{"src": "img/a23-1.jpg", "mini": "img/a23-1-m.jpg", "peu": "Plaques al pavelló"}], "docs": [], "videos": []}, {"id": "a24", "seccio": "fet", "titol": "Neteja i recuperació del riu", "categoria": "Medi ambient, transició energètica i benestar animal", "descripcio": "Amb voluntaris i l'Agència Catalana de l'Aigua hem netejat el tram urbà del riu i hem plantat arbres a la ribera.", "mes": 9, "any": 2025, "fotos": [{"src": "img/a24-1.jpg", "mini": "img/a24-1-m.jpg", "peu": "La ribera recuperada"}, {"src": "img/a24-2.jpg", "mini": "img/a24-2-m.jpg", "peu": "Jornada de voluntariat"}], "docs": [], "videos": []}, {"id": "a25", "seccio": "fet", "titol": "Espai jove obert també el cap de setmana", "categoria": "Joventut", "descripcio": "L'espai jove obre divendres a la tarda i dissabtes, amb una educadora i activitats que proposen els mateixos joves.", "mes": 1, "any": 2025, "fotos": [{"src": "img/a25-1.jpg", "mini": "img/a25-1-m.jpg", "peu": "L'espai jove"}], "docs": [], "videos": [], "destacada": true}, {"id": "a26", "seccio": "fet", "titol": "Primera feina d'estiu", "categoria": "Joventut", "descripcio": "Contractes d'estiu a l'Ajuntament per a 12 joves del poble, en manteniment, casal i biblioteca.", "mes": 7, "any": 2024, "fotos": [{"src": "img/a26-1.jpg", "mini": "img/a26-1-m.jpg", "peu": "Equip de manteniment d'estiu"}], "docs": [], "videos": []}, {"id": "b01", "seccio": "iniciat", "titol": "Habitatge de lloguer assequible", "categoria": "Urbanisme, habitatge i seguretat ciutadana", "descripcio": "Promoció de 18 pisos de lloguer assequible en un solar municipal, amb prioritat per a joves i gent gran del poble. El projecte està aprovat i les obres han començat.", "mes": 3, "any": 2026, "fotos": [{"src": "img/b01-1.jpg", "mini": "img/b01-1-m.jpg", "peu": "Solar on es construiran els pisos"}], "docs": [], "videos": [], "destacada": true, "prevMes": 12, "prevAny": 2027}, {"id": "b02", "seccio": "iniciat", "titol": "Pacificació de la travessia", "categoria": "Urbanisme, habitatge i seguretat ciutadana", "descripcio": "Reducció de la velocitat, rotondes a les entrades del poble i un carril bici que connecta amb l'estació.", "mes": 9, "any": 2026, "fotos": [{"src": "img/b02-1.jpg", "mini": "img/b02-1-m.jpg", "peu": "Avantprojecte de la travessia"}], "docs": [], "videos": [], "prevMes": 6, "prevAny": 2027}, {"id": "b03", "seccio": "iniciat", "titol": "Piscina d'estiu", "categoria": "Esports i salut", "descripcio": "Projecte executiu enllestit i subvenció demanada. Les obres han de començar a la primavera.", "mes": 5, "any": 2026, "fotos": [{"src": "img/b03-1.jpg", "mini": "img/b03-1-m.jpg", "peu": "Zona on anirà la piscina"}], "docs": [], "videos": [], "prevMes": 6, "prevAny": 2028}, {"id": "b04", "seccio": "iniciat", "titol": "Comunitat energètica local", "categoria": "Medi ambient, transició energètica i benestar animal", "descripcio": "Una comunitat energètica oberta a tots els veïns, amb plaques solars a la coberta de la nau municipal.", "mes": 2, "any": 2026, "fotos": [{"src": "img/b04-1.jpg", "mini": "img/b04-1-m.jpg", "peu": "Coberta de la nau municipal"}], "docs": [], "videos": [], "destacada": true, "prevMes": 3, "prevAny": 2027}, {"id": "b05", "seccio": "iniciat", "titol": "Nova escola bressol", "categoria": "Educació", "descripcio": "Licitada l'obra de la nova escola bressol, amb 61 places i horari ampliat.", "mes": 10, "any": 2026, "fotos": [{"src": "img/b05-1.jpg", "mini": "img/b05-1-m.jpg", "peu": "Projecte de la nova escola bressol"}], "docs": [], "videos": [], "destacada": true, "prevMes": 9, "prevAny": 2027}, {"id": "b06", "seccio": "iniciat", "titol": "Nova web municipal", "categoria": "Govern obert, participació i comunicació", "descripcio": "Una web més clara, amb tràmits en línia i l'agenda d'activitats del poble.", "mes": 6, "any": 2026, "fotos": [], "docs": [], "videos": [], "prevAny": 2027}], "programa": [{"id": "pg001", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Renovar el carrer Major amb plataforma única i més arbrat.", "estat": "feta", "realitzacio": "Obra acabada el juny de 2024.", "actuacions": ["a01"]}, {"id": "pg002", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Fer un camí escolar segur fins a l'escola Els Pins.", "estat": "feta", "realitzacio": "Passos elevats i senyalització des del setembre de 2023.", "actuacions": ["a02"]}, {"id": "pg003", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Reformar la plaça de la Font.", "estat": "feta", "realitzacio": "Inaugurada l'abril de 2025.", "actuacions": ["a03"]}, {"id": "pg004", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Construir habitatge de lloguer assequible per a joves.", "estat": "encurs", "realitzacio": "Obres començades el 2026.", "anotacions": "Previsió d'acabament: final de 2027.", "actuacions": ["b01"]}, {"id": "pg005", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Pacificar la travessia i fer un carril bici fins a l'estació.", "estat": "encurs", "realitzacio": "Avantprojecte redactat.", "actuacions": ["b02"]}, {"id": "pg006", "ambit": "Urbanisme, habitatge i seguretat ciutadana", "proposta": "Instal·lar càmeres de lectura de matrícules a les entrades.", "estat": "nofeta", "anotacions": "Descartat després de la consulta als barris."}, {"id": "pg007", "ambit": "Esports i salut", "proposta": "Arreglar la coberta del pavelló i fer una pista exterior.", "estat": "feta", "realitzacio": "Acabat el març de 2024.", "actuacions": ["a04"]}, {"id": "pg008", "ambit": "Esports i salut", "proposta": "Senyalitzar rutes per caminar i córrer.", "estat": "feta", "realitzacio": "Tres rutes senyalitzades.", "actuacions": ["a05"]}, {"id": "pg009", "ambit": "Esports i salut", "proposta": "Ajudes als clubs amb criteris públics.", "estat": "feta", "realitzacio": "Nova convocatòria des del 2025.", "actuacions": ["a06"]}, {"id": "pg010", "ambit": "Esports i salut", "proposta": "Construir una piscina d'estiu.", "estat": "encurs", "realitzacio": "Projecte executiu enllestit.", "anotacions": "Pendent de subvenció.", "actuacions": ["b03"]}, {"id": "pg011", "ambit": "Cultura", "proposta": "Ampliar la biblioteca amb una sala d'estudi.", "estat": "feta", "realitzacio": "Oberta des del novembre de 2024.", "actuacions": ["a07"]}, {"id": "pg012", "ambit": "Cultura", "proposta": "Organitzar la Festa Major amb una comissió oberta.", "estat": "feta", "actuacions": ["a08"]}, {"id": "pg013", "ambit": "Cultura", "proposta": "Recuperar la torre del castell.", "estat": "feta", "realitzacio": "Consolidada el 2025.", "actuacions": ["a09"]}, {"id": "pg014", "ambit": "Cultura", "proposta": "Crear un arxiu fotogràfic del poble.", "estat": "parcial", "realitzacio": "Digitalitzades 1.200 fotos.", "anotacions": "Falta la consulta en línia."}, {"id": "pg015", "ambit": "Promoció econòmica, comerç i turisme", "proposta": "Fer un mercat mensual de productors locals.", "estat": "feta", "actuacions": ["a10"]}, {"id": "pg016", "ambit": "Promoció econòmica, comerç i turisme", "proposta": "Crear una ruta turística del castell i el riu.", "estat": "feta", "actuacions": ["a11"]}, {"id": "pg017", "ambit": "Promoció econòmica, comerç i turisme", "proposta": "Atreure noves empreses al polígon.", "estat": "parcial", "realitzacio": "Tres empreses noves.", "anotacions": "Encara queden parcel·les buides."}, {"id": "pg018", "ambit": "Promoció econòmica, comerç i turisme", "proposta": "Campanya de suport al comerç local.", "estat": "nofeta", "anotacions": "Ajornada al 2027."}, {"id": "pg019", "ambit": "Educació", "proposta": "Fer un pati més verd a l'escola Els Pins.", "estat": "feta", "actuacions": ["a12"]}, {"id": "pg020", "ambit": "Educació", "proposta": "Casal d'estiu amb beques segons renda.", "estat": "feta", "actuacions": ["a13"]}, {"id": "pg021", "ambit": "Educació", "proposta": "Construir una nova escola bressol.", "estat": "encurs", "realitzacio": "Obra licitada.", "actuacions": ["b05"]}, {"id": "pg022", "ambit": "Govern obert, participació i comunicació", "proposta": "Retransmetre els plens en directe.", "estat": "feta", "actuacions": ["a14"]}, {"id": "pg023", "ambit": "Govern obert, participació i comunicació", "proposta": "Pressupostos participatius cada any.", "estat": "parcial", "realitzacio": "Fets el 2025.", "anotacions": "El 2026 no es van poder convocar.", "actuacions": ["a14"]}, {"id": "pg024", "ambit": "Govern obert, participació i comunicació", "proposta": "Reunions periòdiques als barris.", "estat": "feta", "actuacions": ["a15"]}, {"id": "pg025", "ambit": "Govern obert, participació i comunicació", "proposta": "Una web municipal nova.", "estat": "encurs", "actuacions": ["b06"]}, {"id": "pg026", "ambit": "Gent gran i atenció a les persones", "proposta": "Un espai propi per a la gent gran.", "estat": "feta", "actuacions": ["a16"]}, {"id": "pg027", "ambit": "Gent gran i atenció a les persones", "proposta": "Acompanyament a domicili per a la gent gran que viu sola.", "estat": "feta", "actuacions": ["a17"]}, {"id": "pg028", "ambit": "Gent gran i atenció a les persones", "proposta": "Un menú social amb els restaurants del poble.", "estat": "nofeta", "anotacions": "No hi ha hagut prou restaurants interessats."}, {"id": "pg029", "ambit": "Igualtat i feminismes", "proposta": "Posar noms de dones als carrers nous.", "estat": "feta", "actuacions": ["a18"]}, {"id": "pg030", "ambit": "Igualtat i feminismes", "proposta": "Punt lila a totes les festes.", "estat": "feta", "actuacions": ["a19"]}, {"id": "pg031", "ambit": "Igualtat i feminismes", "proposta": "Programació cultural paritària.", "estat": "parcial", "realitzacio": "Paritat en el 2025."}, {"id": "pg032", "ambit": "Hisenda i transparència", "proposta": "Bonificar l'IBI a les cases amb plaques solars.", "estat": "feta", "actuacions": ["a20"]}, {"id": "pg033", "ambit": "Hisenda i transparència", "proposta": "Portal de transparència amb dades obertes.", "estat": "feta", "actuacions": ["a21"]}, {"id": "pg034", "ambit": "Hisenda i transparència", "proposta": "No apujar els impostos municipals.", "estat": "parcial", "realitzacio": "Congelats tres dels quatre anys.", "anotacions": "La taxa d'escombraries va pujar el 2025 pel nou cànon de residus."}, {"id": "pg035", "ambit": "Medi ambient, transició energètica i benestar animal", "proposta": "Implantar la recollida porta a porta.", "estat": "feta", "actuacions": ["a22"]}, {"id": "pg036", "ambit": "Medi ambient, transició energètica i benestar animal", "proposta": "Plaques solars als equipaments municipals.", "estat": "feta", "actuacions": ["a23"]}, {"id": "pg037", "ambit": "Medi ambient, transició energètica i benestar animal", "proposta": "Recuperar la ribera del riu.", "estat": "feta", "actuacions": ["a24"]}, {"id": "pg038", "ambit": "Medi ambient, transició energètica i benestar animal", "proposta": "Crear una comunitat energètica.", "estat": "encurs", "actuacions": ["b04"]}, {"id": "pg039", "ambit": "Medi ambient, transició energètica i benestar animal", "proposta": "Un parc per a gossos.", "estat": "nofeta", "anotacions": "Pendent de trobar ubicació."}, {"id": "pg040", "ambit": "Joventut", "proposta": "Obrir l'espai jove el cap de setmana.", "estat": "feta", "actuacions": ["a25"]}, {"id": "pg041", "ambit": "Joventut", "proposta": "Contractes d'estiu per als joves.", "estat": "feta", "actuacions": ["a26"]}, {"id": "pg042", "ambit": "Joventut", "proposta": "Un consell de joves.", "estat": "parcial", "realitzacio": "Constituït el 2025.", "anotacions": "Encara es reuneix poc."}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script id="app">
+(function(){
+"use strict";
+/* ---------- Page source (used to republish itself) ---------- */
+const HEAD_BLOCK = `<title>Fent poble · Riuclar (demo)</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Demostració de Fent poble, una web de balanç de mandat municipal per a un poble fictici, Riuclar. Mostra les actuacions fetes amb fotos, els projectes en marxa i el grau de compliment del programa electoral, amb filtres per àmbit i any. Té un aspecte de cartell de campanya, amb titulars condensats i targetes il·lustrades.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">`;
+const RESET = ':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}';
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+function buildDoc(state){
+  const css = document.getElementById("css").textContent;
+  const app = document.getElementById("app").textContent;
+  const json = JSON.stringify(state).replace(/</g,"\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>\n'
+    + HEAD_BLOCK + '\n<style id="css">' + css + '</style>\n<div id="root"></div>\n<script type="application/json" id="estat">' + json + '<\/script>\n<script src="' + PDFJS + '"><\/script>\n<script id="app">' + app + '<\/script>\n</body></html>';
+}
+
+/* ---------- Constants & helpers ---------- */
+const MESOS=["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"];
+const MESC=["gen","febr","març","abr","maig","juny","jul","ag","set","oct","nov","des"];
+const CATS=["Urbanisme, habitatge i seguretat ciutadana","Esports i salut","Cultura","Promoció econòmica, comerç i turisme","Educació","Govern obert, participació i comunicació","Gent gran i atenció a les persones","Igualtat i feminismes","Hisenda i transparència","Medi ambient, transició energètica i benestar animal","Joventut"];
+const COLORS=["#2c6a80","#2f8f8a","#c0662f","#b8476b","#8a5cb8","#5a6fbf","#6b7f2a","#c49a1c","#3f8f5a","#9a6b3f","#1f7a9c"];
+const ICON={
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  foto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="9" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/><rect x="13.5" y="15" width="7.5" height="6" rx="1.5"/></svg>',
+  rows:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+};
+const dLong=d=>d.periode&&!+d.any?d.periode:((+d.mes?MESOS[d.mes-1]+" ":"")+(+d.any||""));
+const dLongDe=d=>d.periode&&!+d.any?d.periode:((+d.mes?MESOS[d.mes-1]+" de ":"")+(+d.any||""));
+const catIdx=c=>{const i=CATS.indexOf(c);return i<0?99:i;};
+const NOW=new Date(), CUR_Y=NOW.getFullYear();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const colorFor=c=>{const i=CATS.indexOf(c);if(i>=0)return COLORS[i];let h=0;for(const ch of String(c))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length];};
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
+/* Text with [label](https://…) links and bare https:// addresses, everything else escaped */
+function linkify(t){
+  const re=/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)\]'])/g;
+  let out="",last=0,m;
+  while((m=re.exec(t))){
+    out+=esc(t.slice(last,m.index));
+    const href=m[2]||m[3], label=m[1]||m[3].replace(/^https?:\/\//,"");
+    out+=`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    last=re.lastIndex;
+  }
+  return out+esc(t.slice(last));
+}
+
+/* ---------- State ---------- */
+const S=JSON.parse($("estat").textContent);
+S.config=S.config||{}; S.items=S.items||[];
+S.items.forEach(it=>{it.docs=it.docs||[];it.fotos=it.fotos||[];it.videos=it.videos||[];it.seccio=it.seccio||"fet";});
+S.programa=S.programa||[];
+const ESTATS=[["feta","Feta"],["parcial","Feta en part"],["encurs","En curs"],["nofeta","No feta"]];
+const estatNom=k=>(ESTATS.find(e=>e[0]===k)||["","Pendent de revisar"])[1];
+const POBLES=Array.isArray(S.config.pobles)&&S.config.pobles.length?S.config.pobles:[["p",S.config.poble||"El poble"]];
+const pobleNom=k=>(POBLES.find(x=>x[0]===k)||["","Tots dos pobles"])[1];
+const pobleOpts=sel=>POBLES.map(([k,l])=>`<option value="${k}"${sel===k?" selected":""}>${l}</option>`).join("");
+const TABS=[["fet","Actuacions"],["iniciat","Projectes iniciats"],["programa","Programa 2023"]];
+const hash=(location.hash||"").replace("#","");
+const st={tab:hash==="iniciats"?"iniciat":hash==="programa"?"programa":"fet",q:"",cat:null,kind:null,fromM:"",fromY:"",toM:"",toY:"",sort:"seccio",dir:"desc",view:"llista",layout:ss.get("arxiu-layout")||"cards",confirmDel:null,pq:"",pestat:null,pambit:null,poble:null};
+st.poble=(POBLES.find(p=>p[0]===ss.get("fp-poble"))||POBLES[0])[0];
+let admin=null, editMode=ss.get("arxiu-edit")==="1";
+
+/* ---------- Shell ---------- */
+$("root").innerHTML=`
+<section class="hero" id="hero"><div class="heroimg" id="heroImg" hidden></div><div class="wrap">
+  <div class="hbtns" id="adminBtns" hidden><button class="hbtn" id="editToggle" type="button" aria-pressed="false">Mode edició</button></div>
+  <div class="hgrid">
+    <div class="htext">
+      <span class="kicker" id="pKicker"></span>
+      <h1 id="pTitle"></h1>
+      <p class="lead" id="pIntro"></p>
+      <a class="heroprop" id="heroProp" href="#" target="_blank" rel="noopener" hidden>Fes la teva proposta ${ICON.ext}</a>
+      <p class="sign" id="pSign" hidden><b id="pSignN"></b><span id="pSignC"></span></p>
+    </div>
+    <div class="hside"><div class="logo" id="pLogo"></div><div class="pseg" id="pobles" role="group" aria-label="Tria el poble"></div></div>
+  </div>
+</div></section>
+<div class="demo" id="demoBar" hidden><div class="wrap"><b>Versió de demostració.</b> El poble, la candidatura, les persones i tots els continguts són ficticis. Serveixen per mostrar com funciona la pàgina.</div></div>
+<div class="adminbar" id="adminBar" hidden><div class="wrap">
+  <span>Estàs en mode edició. Els canvis es publiquen per a tothom quan els deses.</span>
+  <button class="btn sm" id="respBtn" type="button">Propostes rebudes</button>
+  <button class="btn sm" id="cfgBtn" type="button">Textos de la pàgina</button>
+  <button class="btn primary sm" id="newBtn" type="button">+ Nova actuació</button>
+</div></div>
+<main><div class="wrap">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seccions"></nav>
+  <div class="fbar"><button class="btn" type="button" id="fToggle" aria-expanded="false" aria-controls="filters">${ICON.search}Cerca i filtres<span class="fbadge" id="fBadge" hidden></span><span class="chev" aria-hidden="true">▾</span></button><select class="inp ambsel" id="ambSel" aria-label="Filtra per àmbit"></select><button class="btn sm" id="clearBtn" type="button" hidden>Neteja filtres</button><span style="flex:1"></span><div class="seg" id="layoutSeg" role="group" aria-label="Format"><button type="button" data-layout="cards">${ICON.grid}Recuadres</button><button type="button" data-layout="list">${ICON.rows}Llista</button></div></div>
+  <section class="filters" id="filters" aria-label="Filtres" hidden>
+    <div class="chips kinds" id="kinds" role="group" aria-label="Tipus de contingut"></div>
+    <div class="frow">
+      <label class="f">Cerca<input class="inp" id="q" type="search" placeholder="Títol o descripció"></label>
+      <label class="f">Des de<span class="range"><select class="inp" id="fromM"></select><select class="inp" id="fromY"></select></span></label>
+      <label class="f">Fins a<span class="range"><select class="inp" id="toM"></select><select class="inp" id="toY"></select></span></label>
+      <label class="f">Ordena per<span class="sortbox"><select class="inp" id="sortF"><option value="seccio">Àmbit</option><option value="data">Data</option><option value="titol">Títol</option><option value="categoria">Categoria</option></select><button class="dirbtn" id="dirBtn" type="button" aria-label="Canvia el sentit"></button></span></label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    <div class="years" id="years" role="group" aria-label="Actuacions per any"></div>
+  </section>
+  <section class="filters" id="pfilters" aria-label="Filtres del programa" hidden>
+    <label class="f">Cerca<input class="inp" id="pq" type="search" placeholder="Proposta, realització o anotacions"></label>
+    <div class="chips" id="pestats" role="group" aria-label="Estat"></div>
+    <div class="chips" id="pambits" role="group" aria-label="Àmbit"></div>
+  </section>
+  <section aria-labelledby="resH">
+    <div class="resbar"><h2 id="resH">Les actuacions</h2><span class="count" id="count"></span></div>
+    <ul class="list" id="list"></ul>
+    <ul class="pgrid" id="cards" hidden></ul>
+    <div id="gal" hidden></div>
+    <div id="prog" hidden></div>
+  </section>
+</div></main>
+<section class="propband" id="propBand" hidden aria-labelledby="propH"><div class="wrap">
+  <div class="proptext"><span class="kicker">La teva veu</span><h2 id="propH">Tens una <em>proposta</em>?</h2>
+  <p>Explica'ns què milloraries a ${esc(POBLES.map(p=>p[1]).join(" o a "))}. Hi pots posar el teu nom o enviar-la sense identificar-te.</p></div>
+  <a class="btn propbtn" id="propLink" href="#" target="_blank" rel="noopener">Envia una proposta ${ICON.ext}</a>
+</div></section>
+<footer><div class="wrap" id="pFoot"></div></footer>
+<div class="toast" id="toast" hidden></div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="ovbox">
+  <div class="ovbar"><h2 id="ovTitle"></h2><button class="btn sm" type="button" id="ovClose">Tanca</button></div>
+  <div class="ovbody" id="ovBody"></div>
+</div></div>`;
+
+function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2800);}
+function applyConfig(){
+  $("pTitle").innerHTML=esc(S.config.titol||"Fent *poble*").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  document.title=(S.config.titol||"Fent poble").replace(/\*/g,"")+" · "+POBLES.map(p=>p[1]).join(" i ")+(S.config.demo?" (demo)":"");
+  $("pIntro").textContent=S.config.intro||""; $("pIntro").hidden=!S.config.intro;
+  $("pLogo").innerHTML=S.config.logo?`<img src="${esc(S.config.logo)}" alt="Logotip">`:"";
+  const hi=$("heroImg"); hi.hidden=!S.config.portada; hi.style.backgroundImage=S.config.portada?`url("${S.config.portada}")`:""; $("hero").classList.toggle("withimg",!!S.config.portada);
+  $("pSign").hidden=!(S.config.signNom||S.config.signCarrec); $("pSignN").textContent=S.config.signNom||""; $("pSignC").textContent=S.config.signCarrec||""; $("pSignC").hidden=!S.config.signCarrec;
+  $("pKicker").textContent=S.config.kicker||""; $("pKicker").hidden=!S.config.kicker;
+  $("pFoot").textContent=S.config.peu||"";
+  const fu=/^https:\/\//.test(S.config.formUrl||"")?S.config.formUrl:"";
+  const demoForm=!fu&&S.config.demo;
+  $("propBand").hidden=$("heroProp").hidden=!fu&&!demoForm; if(fu){$("propLink").href=fu;$("heroProp").href=fu;}
+  if(demoForm)for(const id of["propLink","heroProp"]){const a=$(id);a.removeAttribute("target");a.onclick=e=>{e.preventDefault();toast("A la versió real, aquí s'obre el formulari de propostes del poble.");};}
+  $("demoBar").hidden=!S.config.demo;
+}
+
+/* ---------- Filters ---------- */
+const key=d=>(+d.any||0)*100+(+d.mes||0);
+function yearRange(){const ys=S.items.map(d=>+d.any).filter(Boolean);const min=Math.min(CUR_Y-6,...ys),max=Math.max(CUR_Y,...ys);const o=[];for(let y=max;y>=min;y--)o.push(y);return o;}
+const monthOpts=sel=>MESOS.map((m,i)=>`<option value="${i+1}"${i+1==sel?" selected":""}>${m}</option>`).join("");
+const yearOpts=sel=>yearRange().map(y=>`<option value="${y}"${y==sel?" selected":""}>${y}</option>`).join("");
+function catList(){const s=new Set(CATS);S.items.forEach(d=>d.categoria&&s.add(d.categoria));return[...s];}
+function fillSelects(){
+  for(const id of["fromM","toM"]){const s=$(id),v=s.value;s.innerHTML='<option value="">Mes</option>'+MESOS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");s.value=v;}
+  for(const id of["fromY","toY"]){const s=$(id),v=s.value;s.innerHTML='<option value="">Any</option>'+yearRange().map(y=>`<option value="${y}">${y}</option>`).join("");s.value=v;}
+}
+const inPoble=d=>!d.poble||d.poble===st.poble;
+const inTab=d=>d.seccio===st.tab&&inPoble(d);
+const tabItems=()=>S.items.filter(inTab);
+const prevKey=d=>d.prevAny?(+d.prevAny)*100+(+d.prevMes||12):999999;
+const hasKind=(d,k)=>!k||(k==="docs"?d.docs.length:k==="fotos"?d.fotos.length:d.videos.length)>0;
+function filtered(ignore){
+  const q=st.q.trim().toLowerCase();
+  const from=st.fromY?(+st.fromY)*100+(+st.fromM||1):null, to=st.toY?(+st.toY)*100+(+st.toM||12):null;
+  return S.items.filter(d=>{
+    if(!inTab(d))return false;
+    if(ignore!=="cat"&&st.cat&&d.categoria!==st.cat)return false;
+    if(ignore!=="kind"&&!hasKind(d,st.kind))return false;
+    const k=key(d); if(from&&k<from)return false; if(to&&k>to)return false;
+    if(q&&!((d.titol||"")+" "+(d.descripcio||"")+" "+(d.categoria||"")+" "+(d.poble?pobleNom(d.poble):"")+" "+d.fotos.map(f=>f.peu||"").join(" ")).toLowerCase().includes(q))return false;
+    return true;});
+}
+function sorted(arr){
+  const m=st.dir==="asc"?1:-1;
+  return arr.slice().sort((a,b)=>{
+    if(st.sort==="seccio")return (catIdx(a.categoria)-catIdx(b.categoria))||(a.categoria||"").localeCompare(b.categoria||"","ca")||(key(b)-key(a))||(a.titol||"").localeCompare(b.titol||"","ca");
+    let r=st.sort==="data"?key(a)-key(b):st.sort==="previsio"?prevKey(a)-prevKey(b):st.sort==="titol"?(a.titol||"").localeCompare(b.titol||"","ca"):(a.categoria||"").localeCompare(b.categoria||"","ca")||key(b)-key(a);
+    return r*m||(a.titol||"").localeCompare(b.titol||"","ca");});
+}
+
+/* ---------- Render ---------- */
+function renderTabs(){
+  const n={fet:S.items.filter(d=>d.seccio==="fet"&&inPoble(d)).length,iniciat:S.items.filter(d=>d.seccio==="iniciat"&&inPoble(d)).length,programa:(()=>{const P=S.programa.filter(inPoble);return P.some(p=>p.estat)?Math.round(P.filter(p=>p.estat==="feta"||p.estat==="parcial").length/P.length*100)+"%":String(P.length);})()};
+  $("pobles").innerHTML=POBLES.map(([k,l])=>`<button type="button" data-poble="${k}" aria-pressed="${st.poble===k}">${l}</button>`).join("");
+  $("pobles").hidden=POBLES.length<2;
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" class="tab" data-tab="${k}" aria-selected="${st.tab===k}">${l}<span class="n" title="${k==="programa"?(S.programa.some(p=>p.estat)?"Programa complert":"Propostes del programa"):k==="iniciat"?"Projectes en marxa":"Actuacions fetes"}">${n[k]}</span></button>`).join("");
+  const isP=st.tab==="programa";
+  $("newBtn").textContent=isP?"+ Nova proposta":st.tab==="iniciat"?"+ Nou projecte":"+ Nova actuació";
+  const fo=$("fToggle").getAttribute("aria-expanded")==="true";
+  $("filters").hidden=isP||!fo; $("pfilters").hidden=!isP||!fo;
+  const so=$("sortF"); const hasPrev=!!so.querySelector('[value="previsio"]');
+  if(st.tab==="iniciat"&&!hasPrev)so.insertAdjacentHTML("beforeend",'<option value="previsio">Previsió d\'acabament</option>');
+  if(st.tab!=="iniciat"&&hasPrev){so.querySelector('[value="previsio"]').remove();if(st.sort==="previsio"){st.sort="seccio";st.dir="desc";}}
+  so.value=st.sort;
+  const cnt={};let tot=0;
+  (isP?S.programa.filter(inPoble).map(x=>x.ambit):tabItems().map(x=>x.categoria)).forEach(c=>{cnt[c]=(cnt[c]||0)+1;tot++;});
+  const cur=isP?st.pambit:st.cat;
+  const list=[...CATS,...Object.keys(cnt).filter(c=>c&&!CATS.includes(c))];
+  $("ambSel").innerHTML=`<option value="">Tots els àmbits (${tot})</option>`+list.map(c=>`<option value="${esc(c)}"${cur===c?" selected":""}>${esc(c)} (${cnt[c]||0})</option>`).join("");
+  $("ambSel").value=cur||"";$("ambSel").classList.toggle("on",!!cur);
+}
+function renderStats(){
+  const f=S.items.filter(d=>d.seccio==="fet"&&inPoble(d)).length, i=S.items.filter(d=>d.seccio==="iniciat"&&inPoble(d)).length;
+  const PP=S.programa.filter(inPoble), t=PP.length, dn=PP.filter(p=>p.estat==="feta"||p.estat==="parcial").length;
+  const box=(k,n,l)=>`<button type="button" class="stat" data-go="${k}" aria-pressed="${st.tab===k}"><b>${n}</b><span>${l}</span></button>`;
+  $("stats").innerHTML=box("fet",f,"actuacions fetes")+box("iniciat",i,"projectes en marxa")+(t&&PP.some(p=>p.estat)?box("programa",Math.round(dn/t*100)+"<small>%</small>","del programa complert"):"");
+}
+function render(){
+  renderTabs();
+  $("layoutSeg").hidden=st.tab==="programa";
+  document.querySelectorAll("#layoutSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===st.layout)));
+  if(st.tab==="programa"){$("cards").hidden=true;renderPrograma();return;}
+  $("prog").hidden=true;
+  $("dirBtn").textContent=st.dir==="asc"?"↑":"↓";
+  $("dirBtn").title=st.sort==="data"?(st.dir==="asc"?"Més antics primer":"Més recents primer"):(st.dir==="asc"?"A → Z":"Z → A");
+  $("adminBar").hidden=!(admin&&editMode);
+  $("editToggle").setAttribute("aria-pressed",String(!!editMode));
+  // kinds
+  const kb=filtered("kind"); const kc={docs:0,fotos:0,videos:0}; let nf=0;
+  kb.forEach(d=>{if(d.docs.length)kc.docs++;if(d.fotos.length){kc.fotos++;nf+=d.fotos.length;}if(d.videos.length)kc.videos++;});
+  const K=[[null,"Tot",ICON.all,kb.length],["docs","Documents",ICON.pdf,kc.docs],["fotos","Fotos",ICON.foto,kc.fotos],["videos","Vídeos",ICON.video,kc.videos]];
+  $("kinds").innerHTML=K.map(([k,l,ic,n])=>`<button type="button" class="chip" data-kind="${k||""}" aria-pressed="${st.kind===k}">${ic}${l} <span class="n">${n}</span></button>`).join("")
+    +`<span style="flex:1"></span><button type="button" class="chip" data-view="${st.view==="galeria"?"llista":"galeria"}" aria-pressed="${st.view==="galeria"}">${ICON.foto}Galeria de fotos <span class="n">${nf}</span></button>`;
+  // categories
+  const base=filtered("cat"); const counts={}; base.forEach(d=>counts[d.categoria]=(counts[d.categoria]||0)+1);
+  const cats=catList().filter(c=>counts[c]||c===st.cat);
+  $("chips").innerHTML=`<button type="button" class="chip" data-cat="" aria-pressed="${!st.cat}">Totes les categories <span class="n">${base.length}</span></button>`+
+    cats.map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${st.cat===c}"><span class="dot" style="background:${colorFor(c)}"></span>${esc(c)} <span class="n">${counts[c]||0}</span></button>`).join("");
+  // years
+  const yc={}; tabItems().filter(d=>(!st.cat||d.categoria===st.cat)&&hasKind(d,st.kind)).forEach(d=>{if(+d.any)yc[d.any]=(yc[d.any]||0)+1;});
+  const yrs=Object.keys(yc).map(Number).sort((a,b)=>a-b), mx=Math.max(1,...Object.values(yc));
+  const oneYear=st.fromY&&st.fromY===st.toY&&!st.fromM&&!st.toM?+st.fromY:null;
+  $("years").innerHTML=yrs.map(y=>`<button type="button" class="yr" data-y="${y}" aria-pressed="${oneYear===y}"><b>${y}</b><span class="bar"><i style="width:${Math.round(yc[y]/mx*100)}%"></i></span><span>${yc[y]} actuaci${yc[y]==1?"ó":"ons"}</span></button>`).join("");
+  $("years").hidden=!yrs.length;
+  // results
+  const res=sorted(filtered());detailList=res.map(x=>x.id);
+  const nAct=[st.q.trim(),st.cat,st.kind,st.fromY||st.fromM,st.toY||st.toM,st.view==="galeria"].filter(Boolean).length;
+  $("clearBtn").hidden=!nAct; $("fBadge").hidden=!nAct; $("fBadge").textContent=nAct;
+  if(st.view==="galeria"){$("cards").hidden=true;renderGallery(res);return;}
+  const ini=st.tab==="iniciat", tot=tabItems().length;
+  $("gal").hidden=true;$("list").hidden=false;$("resH").textContent=ini?"Projectes en marxa":"Les actuacions";
+  $("count").textContent=`${res.length} de ${tot} ${ini?"projectes":"actuacions"} · ${pobleNom(st.poble)}`;
+  const cardsMode=st.layout==="cards";
+  $("cards").hidden=!cardsMode; $("list").hidden=cardsMode;
+  const L=cardsMode?$("cards"):$("list");
+  if(!tot&&!admin){L.innerHTML=`<li class="empty"><h3>Encara no hi ha res de ${esc(pobleNom(st.poble))} en aquesta secció</h3>Aviat s'hi publicaran els continguts.</li>`;return;}
+  if(!tot){L.innerHTML=`<li class="empty"><h3>${ini?"Encara no hi ha cap projecte iniciat":"Encara no hi ha cap actuació"}</h3>${admin?`Activa el mode edició i fes servir «${$("newBtn").textContent}».`:"Aviat s'hi publicaran els continguts de l'Ajuntament."}</li>`;return;}
+  if(!res.length){L.innerHTML=`<li class="empty"><h3>Cap resultat amb aquests filtres</h3>Prova un altre període, categoria o tipus de contingut.</li>`;return;}
+  $("cards").classList.toggle("grouped",st.sort==="seccio");$("list").classList.toggle("grouped",st.sort==="seccio");
+  const mag=st.sort==="seccio"&&!st.cat;
+  $("cards").classList.toggle("mag",mag);$("list").classList.toggle("mag",mag);
+  const R=cardsMode?cardHTML:itemHTML;
+  if(st.sort==="seccio"){
+    const groups=[];res.forEach(d=>{let g=groups[groups.length-1];if(!g||g.c!==d.categoria){g={c:d.categoria,L:[]};groups.push(g);}g.L.push(d);});
+    let h="";const order=[];
+    groups.forEach(g=>{
+      let L=g.L;
+      if(mag){const f=L.find(x=>x.destacada)||L[0];L=[f,...L.filter(x=>x!==f)];}
+      order.push(...L);
+      h+=`<li class="secthead" style="--c:${colorFor(g.c||"")}"><h3>${esc(g.c||"Sense àmbit")}</h3><span>${L.length}</span>${mag&&g.c?`<button type="button" class="seeall" data-cat="${esc(g.c)}">Veure l'àmbit →</button>`:""}</li>`+(ambitDesc(g.c)?`<li class="sectdesc">${linkify(ambitDesc(g.c))}</li>`:"");
+      L.forEach((d,i)=>{d._feat=mag&&i===0;h+=R(d);delete d._feat;});
+    });
+    L.innerHTML=h;detailList=order.map(x=>x.id);
+  }
+  else L.innerHTML=res.map(R).join("");
+}
+const plain=t=>String(t||"").replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,"$1");
+function badges(d){
+  return (d.docs.length?`<span>${ICON.pdf}${d.docs.length}</span>`:"")+(d.fotos.length?`<span>${ICON.foto}${d.fotos.length}</span>`:"")+(d.videos.length?`<span>${ICON.video}${d.videos.length}</span>`:"");
+}
+function cardHTML(d){
+  const c=colorFor(d.categoria||"");
+  const ini=d.seccio==="iniciat";
+  const img=d.fotos.length?`<img src="${esc(d.fotos[0].mini||d.fotos[0].src)}" alt="" loading="lazy">`
+    :`<div class="pph" style="--c:${c}" aria-hidden="true"><span class="pm">${ini?"inici · ":""}${+d.any?(+d.mes?MESOS[d.mes-1]:""):"mandat"}</span><span class="pd">${esc(+d.any?d.any:(d.periode||""))}</span></div>`;
+  const when=ini?(d.prevAny?`Previsió: ${d.prevMes?MESC[d.prevMes-1]+" ":""}${esc(d.prevAny)}`:"Sense data prevista"):esc(dLong(d));
+  const ed=admin&&editMode;
+  const acts=ed?(st.confirmDel===d.id
+    ?`<div class="admin-acts pedit"><button class="btn danger-fill sm" data-act="del" data-id="${d.id}">Sí, elimina</button><button class="btn sm" data-act="nodel">No</button></div>`
+    :`<div class="admin-acts pedit"><button class="btn sm" data-act="edit" data-id="${d.id}">Edita</button><button class="btn danger sm" data-act="askdel" data-id="${d.id}">Elimina</button></div>`):"";
+  return `<li class="poster${d._feat?" feat":""}" data-open="${d.id}" tabindex="0">
+    <div class="pimg">${img}<span class="pcat"><i style="background:${c}"></i>${esc(d.categoria)}</span>${d.exemple?'<span class="pex">EXEMPLE</span>':""}</div>
+    <div class="pbody"><div class="pwhen${ini?" ini":""}">${when}</div><h3>${esc(d.titol)}</h3>${d.descripcio?`<p class="pdesc">${esc(plain(d.descripcio))}</p>`:""}
+    <div class="pmeta">${ed&&d.destacada?'<span class="ftag">★ Destacada</span>':""}${badges(d)}</div></div>${acts}</li>`;
+}
+let detailList=[];
+function showDetail(d,list){
+  list=(list&&list.length?list:detailList).filter(id=>S.items.some(x=>x.id===id));
+  let pos=list.indexOf(d.id); if(pos<0){list=[d.id];pos=0;}
+  openOv(d.titol);
+  const B=$("ovBody");
+  const strip=d.fotos.length?`<div class="strip">${d.fotos.map((f,i)=>`<button class="thumb" type="button" data-act="foto" data-i="${i}" aria-label="Obre la foto ${i+1}"><img src="${esc(f.mini||f.src)}" alt="${esc(f.peu||"")}" loading="lazy"></button>`).join("")}</div>`:"";
+  const media=[...d.docs.map((f,i)=>`<button class="btn primary sm" type="button" data-act="doc" data-i="${i}">${ICON.pdf}${esc(f.nom||"Document PDF")}</button>`),
+    ...d.videos.map((v,i)=>v.url?`<a class="btn sm" href="${esc(v.url)}" target="_blank" rel="noopener">${ICON.video}${esc(v.nom||"Mira el vídeo")}${ICON.ext}</a>`:`<button class="btn sm" type="button" data-act="vid" data-i="${i}">${ICON.video}${esc(v.nom||"Mira el vídeo")}</button>`)].join("");
+  const ini=d.seccio==="iniciat";
+  const prev=ini?`<span class="pill info">${d.prevAny?`Previsió d'acabament: ${d.prevMes?MESOS[d.prevMes-1]+" de ":""}${esc(d.prevAny)}`:"Sense data d'acabament prevista"}</span>`:"";
+  B.innerHTML=`<article class="detail">
+    ${d.fotos.length?`<img class="dhero" src="${esc(d.fotos[0].src)}" alt="${esc(d.fotos[0].peu||"")}" data-act="foto" data-i="0">`:""}
+    <div class="meta"><span class="cat"><span class="dot" style="background:${colorFor(d.categoria||"")}"></span>${esc(d.categoria)}</span><span>${ini?"Inici: ":""}${esc(dLongDe(d))}</span>${prev}${d.exemple?'<span class="tag">EXEMPLE</span>':""}</div>
+    <h2 class="dtitle">${esc(d.titol)}</h2>
+    ${d.descripcio?`<p class="desc dtext">${linkify(d.descripcio)}</p>`:""}
+    ${media?`<div class="media">${media}</div>`:""}${strip}
+    ${list.length>1?`<nav class="dnav" aria-label="Altres actuacions"><button class="btn sm" type="button" data-act="prev" aria-label="Actuació anterior">‹ Anterior</button><span>${pos+1} de ${list.length}</span><button class="btn sm" type="button" data-act="next" aria-label="Actuació següent">Següent ›</button></nav>`:""}
+    ${(()=>{const P=S.programa.filter(x=>(x.actuacions||[]).includes(d.id));return P.length?`<div class="dprops"><h3>Proposta del programa 2023</h3>${P.map(x=>`<p><span class="pill est-${x.estat||"none"}">${estatNom(x.estat)}</span> ${esc(x.proposta)}</p>`).join("")}</div>`:"";})()}
+  </article>`;
+  const go=k=>{if(list.length<2)return;const n=S.items.find(x=>x.id===list[(pos+k+list.length)%list.length]);if(n){showDetail(n,list);$("ovBody").scrollTop=0;}};
+  if(list.length>1){
+    ovSwipe=go;
+    ovKeys=e=>{if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);};
+  }
+  B.onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const i=+b.dataset.i,a=b.dataset.act;
+    if(a==="prev"){go(-1);return;}if(a==="next"){go(1);return;}
+    if(a==="doc")showPdf(d.docs[i].nom||d.titol,d.docs[i].src);
+    else if(a==="vid")showVideo(d.videos[i].nom||d.titol,d.videos[i].src);
+    else if(a==="foto")showPhotos(d.titol,d.fotos.map(f=>({src:f.src,mini:f.mini,cap:f.peu})),i);};
+}
+function itemHTML(d){
+  const ed=admin&&editMode;
+  let acts="";
+  if(ed) acts=st.confirmDel===d.id
+    ?`<div class="admin-acts"><span class="count">Segur?</span><button class="btn danger-fill sm" data-act="del" data-id="${d.id}">Sí, elimina</button><button class="btn sm" data-act="nodel">No</button></div>`
+    :`<div class="admin-acts"><button class="btn sm" data-act="edit" data-id="${d.id}">Edita</button><button class="btn danger sm" data-act="askdel" data-id="${d.id}">Elimina</button></div>`;
+  const media=[
+    ...d.docs.map((f,i)=>`<button class="btn primary sm" type="button" data-act="doc" data-id="${d.id}" data-i="${i}">${ICON.pdf}${esc(f.nom||"Document PDF")}</button>`),
+    ...d.videos.map((v,i)=>v.url
+      ?`<a class="btn sm" href="${esc(v.url)}" target="_blank" rel="noopener">${ICON.video}${esc(v.nom||"Mira el vídeo")}${ICON.ext}</a>`
+      :`<button class="btn sm" type="button" data-act="vid" data-id="${d.id}" data-i="${i}">${ICON.video}${esc(v.nom||"Mira el vídeo")}</button>`)
+  ].join("");
+  const N=6, shown=d.fotos.slice(0,N);
+  const strip=d.fotos.length?`<div class="strip">${shown.map((f,i)=>`<button class="thumb" type="button" data-act="foto" data-id="${d.id}" data-i="${i}" aria-label="Obre la foto ${i+1} de ${d.fotos.length}"><img src="${esc(f.mini||f.src)}" alt="${esc(f.peu||"")}" loading="lazy">${i===N-1&&d.fotos.length>N?`<span class="more">+${d.fotos.length-N+1}</span>`:""}</button>`).join("")}</div>`:"";
+  const prev=d.seccio==="iniciat"?`<span class="pill info">${d.prevAny?`Previsió d'acabament: ${d.prevMes?MESOS[d.prevMes-1]+" de ":""}${esc(d.prevAny)}`:"Sense data d'acabament prevista"}</span>`:"";
+  const tags=[prev, d.exemple?'<span class="tag">EXEMPLE</span>':"", d.fotos.length?`<span>${d.fotos.length} foto${d.fotos.length==1?"":"s"}</span>`:""].join("");
+  return `<li class="item${d._feat?" feat":""}"><div class="date">${d.seccio==="iniciat"?'<div class="lbl">Inici</div>':""}<div class="m">${+d.any&&+d.mes?MESC[d.mes-1]:(+d.any?"":"mandat")}</div><div class="y">${esc(+d.any?d.any:(d.periode||"—"))}</div></div>
+    <div class="body"><div class="top"><div><div class="meta"><span class="cat"><span class="dot" style="background:${colorFor(d.categoria||"")}"></span>${esc(d.categoria)}</span>${tags}</div><h3>${esc(d.titol)}</h3></div>${acts}</div>
+    ${d.descripcio?`<p class="desc">${linkify(d.descripcio)}</p>`:""}
+    ${media?`<div class="media">${media}</div>`:""}${strip}</div></li>`;
+}
+let galList=[];
+function renderGallery(res){
+  galList=[];res.forEach(d=>d.fotos.forEach(f=>galList.push({src:f.src,mini:f.mini,cap:f.peu||d.titol,from:`${d.titol} · ${dLongDe(d)}`})));
+  $("list").hidden=true;$("gal").hidden=false;$("resH").textContent="Galeria de fotos";
+  $("count").textContent=`${galList.length} fotos`;
+  $("gal").innerHTML=galList.length
+    ?`<div class="strip" style="margin-top:12px">${galList.map((f,i)=>`<button class="thumb" style="width:160px;height:112px" type="button" data-gi="${i}" aria-label="Obre la foto ${i+1}"><img src="${esc(f.mini||f.src)}" alt="${esc(f.cap)}" loading="lazy"></button>`).join("")}</div>`
+    :`<div class="empty" style="margin-top:12px"><h3>No hi ha fotos amb aquests filtres</h3>Prova un altre període o categoria.</div>`;
+}
+
+/* ---------- Overlay ---------- */
+let ovToken=0, ovKeys=null, ovSwipe=null;
+{let sx=null,sy=null;const ob=$("ovBody");
+ ob.addEventListener("touchstart",e=>{if(!ovSwipe||e.touches.length!==1){sx=null;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ ob.addEventListener("touchend",e=>{if(sx===null||!ovSwipe)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))ovSwipe(dx<0?1:-1);},{passive:true});}
+function openOv(title){ovToken++;const ob=$("ovBody");ob.onclick=null;ovKeys=null;ovSwipe=null;$("ovTitle").textContent=title;ob.innerHTML="";$("ov").hidden=false;document.body.style.overflow="hidden";$("ovClose").focus();return ovToken;}
+function closeOv(){if(onCloseOv){const f=onCloseOv;onCloseOv=null;f();}ovToken++;ovKeys=null;ovSwipe=null;$("ov").hidden=true;$("ovBody").innerHTML="";document.body.style.overflow="";}
+let onCloseOv=null;
+$("ovClose").onclick=closeOv;
+document.addEventListener("keydown",e=>{if($("ov").hidden)return;if(e.key==="Escape"&&!editorOpen)closeOv();else if(ovKeys)ovKeys(e);});
+
+async function showPdf(title,src){
+  const tok=openOv(title);
+  const B=$("ovBody"); B.innerHTML=`<div class="vmsg">Carregant el document…</div>`;
+  try{
+    const lib=window.pdfjsLib; if(!lib)throw new Error("pdfjs");
+    lib.GlobalWorkerOptions.workerSrc=S.config.worker||"lib/pdf.worker.min.js";
+    const r=await fetch(src); if(!r.ok)throw new Error("http "+r.status);
+    const pdf=await lib.getDocument({data:await r.arrayBuffer()}).promise;
+    if(tok!==ovToken)return;
+    B.innerHTML=`<div class="pages"></div>`; const P=B.firstChild;
+    const w=Math.min(B.clientWidth-32,900);
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i); if(tok!==ovToken)return;
+      const v1=page.getViewport({scale:1}), dpr=window.devicePixelRatio||1, vp=page.getViewport({scale:w/v1.width*dpr});
+      const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+"px";P.appendChild(c);
+      await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    }
+  }catch(err){console.error(err);if(tok===ovToken)B.innerHTML=`<div class="vmsg">No s'ha pogut mostrar el document aquí.<br><a href="${esc(src)}" target="_blank" rel="noopener">Obre'l en una pestanya nova</a></div>`;}
+}
+function showPhotos(title,list,start){
+  openOv(title); let i=start;
+  const B=$("ovBody");
+  const draw=()=>{
+    const f=list[i];
+    B.innerHTML=`<div class="lb"><div class="lbstage"><img src="${esc(f.src)}" alt="${esc(f.cap||"")}">${list.length>1?`<button class="lbnav prev" type="button" data-nav="-1" aria-label="Foto anterior">‹</button><button class="lbnav next" type="button" data-nav="1" aria-label="Foto següent">›</button>`:""}</div>
+      <div><div class="lbcap"><span>${esc(f.cap||"")}${f.from?` <span class="count">· ${esc(f.from)}</span>`:""}</span><span>${i+1} / ${list.length}</span></div>
+      ${list.length>1?`<div class="lbthumbs">${list.map((g,j)=>`<button class="thumb" type="button" data-j="${j}" aria-current="${j===i}"><img src="${esc(g.mini||g.src)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div></div>`;
+    const cur=B.querySelector('[aria-current="true"]'); if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+  };
+  B.onclick=e=>{const n=e.target.closest("[data-nav]");const t=e.target.closest("[data-j]");if(n){i=(i+ +n.dataset.nav+list.length)%list.length;draw();}else if(t){i=+t.dataset.j;draw();}};
+  ovKeys=e=>{if(e.key==="ArrowRight"){i=(i+1)%list.length;draw();}if(e.key==="ArrowLeft"){i=(i-1+list.length)%list.length;draw();}};
+  ovSwipe=k=>{i=(i+k+list.length)%list.length;draw();};
+  draw();
+}
+function showVideo(title,src){
+  openOv(title);
+  $("ovBody").innerHTML=`<div class="vplayer"><video controls preload="metadata" playsinline src="${esc(src)}"></video></div>`;
+  onCloseOv=()=>{const v=$("ovBody").querySelector("video");if(v)v.pause();};
+}
+
+/* ---------- Events ---------- */
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]"); if(!b)return;
+  const a=b.dataset.act, d=S.items.find(x=>x.id===b.dataset.id), i=+b.dataset.i;
+  if(a==="doc")showPdf(d.docs[i].nom||d.titol,d.docs[i].src);
+  else if(a==="vid")showVideo(d.videos[i].nom||d.titol,d.videos[i].src);
+  else if(a==="foto")showPhotos(d.titol,d.fotos.map(f=>({src:f.src,mini:f.mini,cap:f.peu})),i);
+  else if(a==="edit")openEditor(d);
+  else if(a==="askdel"){st.confirmDel=d.id;render();}
+  else if(a==="nodel"){st.confirmDel=null;render();}
+  else if(a==="del"){const S2=clone(S);S2.items=S2.items.filter(x=>x.id!==d.id);publishState(S2,"Actuació eliminada",()=>{st.confirmDel=null;render();});}
+});
+$("cards").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(b){const a=b.dataset.act,d=S.items.find(x=>x.id===b.dataset.id);
+    if(a==="edit")openEditor(d);else if(a==="askdel"){st.confirmDel=d.id;render();}else if(a==="nodel"){st.confirmDel=null;render();}
+    else if(a==="del"){const S2=clone(S);S2.items=S2.items.filter(x=>x.id!==d.id);publishState(S2,"Actuació eliminada",()=>{st.confirmDel=null;render();});}
+    return;}
+  const c=e.target.closest("[data-open]");if(c){const d=S.items.find(x=>x.id===c.dataset.open);if(d)showDetail(d);}
+});
+$("cards").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("li.poster")){e.preventDefault();const d=S.items.find(x=>x.id===e.target.dataset.open);if(d)showDetail(d);}});
+$("layoutSeg").addEventListener("click",e=>{const b=e.target.closest("[data-layout]");if(!b)return;st.layout=b.dataset.layout;ss.set("arxiu-layout",st.layout);render();});
+$("pobles").addEventListener("click",e=>{const b=e.target.closest("[data-poble]");if(!b)return;if(st.poble===b.dataset.poble)return;st.poble=b.dataset.poble;ss.set("fp-poble",st.poble);st.confirmDel=null;render();});
+$("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t||t.dataset.tab===st.tab)return;st.tab=t.dataset.tab;st.confirmDel=null;st.view="llista";render();});
+$("pq").addEventListener("input",e=>{st.pq=e.target.value;render();});
+$("pestats").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){st.pestat=c.dataset.e||null;render();}});
+$("pambits").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){st.pambit=c.dataset.a||null;render();}});
+$("prog").addEventListener("click",e=>{const b=e.target.closest("[data-pact]");if(!b)return;const a=b.dataset.pact,p=S.programa.find(x=>x.id===b.dataset.id);
+  if(a==="act"){const it=S.items.find(x=>x.id===b.dataset.aid);if(it)showDetail(it,linkedActs(p).map(x=>x.id));return;}
+  if(a==="edit")openPropEditor(p);else if(a==="askdel"){st.confirmDel=p.id;render();}else if(a==="nodel"){st.confirmDel=null;render();}
+  else if(a==="del"){const S2=clone(S);S2.programa=S2.programa.filter(x=>x.id!==p.id);publishState(S2,"Proposta eliminada",()=>{st.confirmDel=null;render();});}});
+$("gal").addEventListener("click",e=>{const t=e.target.closest("[data-gi]");if(t)showPhotos("Galeria de fotos",galList,+t.dataset.gi);});
+$("q").addEventListener("input",e=>{st.q=e.target.value;render();});
+for(const id of["fromM","fromY","toM","toY"])$(id).addEventListener("change",e=>{st[id]=e.target.value;render();});
+$("sortF").onchange=e=>{st.sort=e.target.value;st.dir=st.sort==="data"?"desc":"asc";render();};
+$("dirBtn").onclick=()=>{st.dir=st.dir==="asc"?"desc":"asc";render();};
+$("kinds").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.view){st.view=c.dataset.view;}else{st.kind=c.dataset.kind||null;}render();});
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;st.cat=c.dataset.cat||null;render();});
+$("years").addEventListener("click",e=>{const y=e.target.closest(".yr");if(!y)return;const v=y.dataset.y;const on=st.fromY===v&&st.toY===v&&!st.fromM&&!st.toM;
+  st.fromY=st.toY=on?"":v;st.fromM=st.toM="";$("fromY").value=st.fromY;$("toY").value=st.toY;$("fromM").value="";$("toM").value="";render();});
+for(const id of["cards","list"])$(id).addEventListener("click",e=>{const b=e.target.closest(".seeall");if(!b)return;e.stopPropagation();st.cat=b.dataset.cat;render();$("resH").scrollIntoView({behavior:"smooth",block:"start"});},true);
+$("ambSel").onchange=e=>{const v=e.target.value||null;if(st.tab==="programa")st.pambit=v;else st.cat=v;render();};
+$("fToggle").onclick=()=>{const open=$("fToggle").getAttribute("aria-expanded")!=="true";$("fToggle").setAttribute("aria-expanded",String(open));render();if(open)$(st.tab==="programa"?"pq":"q").focus({preventScroll:true});};
+$("clearBtn").onclick=()=>{Object.assign(st,{q:"",cat:null,kind:null,fromM:"",fromY:"",toM:"",toY:"",view:"llista",pq:"",pestat:null,pambit:null});$("q").value="";$("pq").value="";for(const id of["fromM","fromY","toM","toY"])$(id).value="";render();};
+$("editToggle").onclick=()=>{editMode=!editMode;ss.set("arxiu-edit",editMode?"1":"0");st.confirmDel=null;render();};
+$("newBtn").onclick=()=>st.tab==="programa"?openPropEditor(null):openEditor(null);
+$("cfgBtn").onclick=openConfig;
+$("respBtn").onclick=()=>{const u=S.config.respostesUrl||"";if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");else{openConfig();toast("Primer enganxa l'enllaç del full de respostes.");}};
+
+/* ---------- Publishing ---------- */
+let publishing=false;
+async function publishState(S2,okMsg,onFail,statusEl){
+  if(publishing)return false; publishing=true;
+  const say=(t,err)=>{if(statusEl){statusEl.textContent=t;statusEl.classList.toggle("err",!!err);}else toast(t);};
+  say("Publicant…");
+  try{
+    ss.set("arxiu-toast",okMsg);
+    await admin.art.publish(buildDoc(S2));
+    return true; // the view reloads to the new version
+  }catch(err){
+    ss.del("arxiu-toast"); publishing=false; console.error(err);
+    const c=err&&err.code;
+    const m={conflict:"Hi ha una versió més nova publicada. La pàgina es recarregarà; torna a fer el canvi.",not_writer:"Aquest compte no pot editar la pàgina.",not_granted:"Aquest compte no pot editar la pàgina.",too_large:"La pàgina és massa gran per publicar-la.",rate_limited:"Massa publicacions seguides. Espera un moment i torna-ho a provar.",invalid_content:"El contingut no s'ha pogut publicar."}[c]||"No s'ha pogut publicar. Torna-ho a provar.";
+    say(m+(c?` [${c}]`:""),true); if(onFail)onFail(); return false;
+  }
+}
+
+/* ---------- Uploads ---------- */
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>res({im,u});im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"));};im.src=u;});}
+async function resized(im,max,q){
+  const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+  const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",q));
+}
+async function up(blob,type){
+  try{return await admin.as.upload(blob,{type});}
+  catch(e){if(e&&e.code==="store_unavailable"){await new Promise(r=>setTimeout(r,1500));return await admin.as.upload(blob,{type});}throw e;}
+}
+const upErr=e=>({too_large:"supera els 20 MB",unsupported_type:"format no admès",quota_or_state:"l'espai d'emmagatzematge és ple",rate_limited:"massa pujades seguides; espera un moment",not_granted:"aquest compte no pot pujar fitxers",capability_disabled:"la pujada no funciona en aquesta aplicació; prova-ho des del navegador"}[e&&e.code]||"no s'ha pogut pujar")+(e&&e.code?` [${e.code}]`:"");
+
+/* ---------- Editor ---------- */
+let editorOpen=false;
+function openEditor(item){
+  const isNew=!item;
+  const D=item?clone(item):{id:uid(),seccio:st.tab==="iniciat"?"iniciat":"fet",titol:"",categoria:"",mes:NOW.getMonth()+1,any:CUR_Y,descripcio:"",poble:st.poble||"",docs:[],fotos:[],videos:[]};
+  const fresh=[]; let busy=0, saved=false;
+  openOv(isNew?(D.seccio==="iniciat"?"Nou projecte iniciat":"Nova actuació"):"Edita"); editorOpen=true;
+  onCloseOv=()=>{editorOpen=false;if(!saved)fresh.forEach(id=>admin.as.delete(id).catch(()=>{}));};
+  const B=$("ovBody");
+  B.innerHTML=`<form class="ed" id="edForm" novalidate>
+    <section><h3>Dades</h3>
+      <div class="grid4">
+        <label class="f" style="grid-column:span 2">Secció<select class="inp" id="ed-sec"><option value="fet"${D.seccio==="fet"?" selected":""}>Actuació feta</option><option value="iniciat"${D.seccio==="iniciat"?" selected":""}>Projecte iniciat (encara no acabat)</option></select></label>
+        <label class="f" style="grid-column:span 2"${POBLES.length<2?" hidden":""}>Poble<select class="inp" id="ed-pob">${pobleOpts(D.poble||st.poble)}</select></label>
+        <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="ed-dest"${D.destacada?" checked":""}> <span><b>Destacada de l'àmbit</b> · es mostra en gran a dalt de tot del seu àmbit, en aquest poble i secció. Si en marques una altra, aquesta deixa de ser-ho.</span></label>
+        <label class="f">Títol<input class="inp" id="ed-titol" value="${esc(D.titol)}" required></label>
+        <label class="f">Categoria<input class="inp" id="ed-cat" list="ed-cats" value="${esc(D.categoria)}" placeholder="Tria o escriu" required></label>
+        <label class="f"><span id="ed-dlbl">Mes</span><select class="inp" id="ed-mes">${monthOpts(D.mes)}</select></label>
+        <label class="f">Any<select class="inp" id="ed-any">${yearOpts(D.any)}</select></label>
+      </div>
+      <div class="grid4" id="ed-prev" hidden>
+        <p class="hint" style="grid-column:1/3;align-self:end">Previsió d'acabament</p>
+        <label class="f">Mes<select class="inp" id="ed-pmes"><option value="">Sense mes</option>${MESOS.map((m,i)=>`<option value="${i+1}"${i+1==D.prevMes?" selected":""}>${m}</option>`).join("")}</select></label>
+        <label class="f">Any<select class="inp" id="ed-pany"><option value="">Sense data</option>${Array.from({length:8},(_,k)=>CUR_Y-1+k).map(y=>`<option value="${y}"${y==D.prevAny?" selected":""}>${y}</option>`).join("")}</select></label>
+      </div>
+      <datalist id="ed-cats">${catList().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+      <label class="f">Descripció<textarea class="inp" id="ed-desc" rows="4">${esc(D.descripcio)}</textarea></label>
+      <p class="hint">Per posar un enllaç, enganxa l'adreça (https://…) o escriu [text que es veu](https://adreça).</p>
+    </section>
+    <section><h3>Documents PDF</h3><div class="flist" id="ed-docs"></div>
+      <div class="addrow"><button class="btn sm" type="button" id="ed-addDoc">${ICON.pdf}Afegeix PDF</button><input type="file" id="ed-docIn" accept="application/pdf" multiple hidden></div></section>
+    <section><h3>Fotos</h3><p class="hint">Es redueixen automàticament perquè carreguin ràpid. Pots escriure un peu de foto per a cadascuna.</p><div class="flist" id="ed-fotos"></div>
+      <div class="addrow"><button class="btn sm" type="button" id="ed-addFoto">${ICON.foto}Afegeix fotos</button><input type="file" id="ed-fotoIn" accept="image/jpeg,image/png,image/webp" multiple hidden></div></section>
+    <section><h3>Vídeos</h3><p class="hint">Puja un vídeo curt (MP4, fins a 20 MB) o posa l'enllaç d'un vídeo de YouTube o d'una altra web.</p><div class="flist" id="ed-vids"></div>
+      <div class="addrow"><button class="btn sm" type="button" id="ed-addVid">${ICON.video}Puja un vídeo</button><input type="file" id="ed-vidIn" accept="video/mp4,video/webm" hidden></div>
+      <div class="addrow"><label class="f">Enllaç del vídeo<input class="inp" id="ed-vurl" type="url" placeholder="https://www.youtube.com/watch?v=…"></label><label class="f">Nom<input class="inp" id="ed-vnom" placeholder="Ex.: Vídeo de la inauguració"></label><button class="btn sm" type="button" id="ed-addUrl">Afegeix l'enllaç</button></div></section>
+    <div class="row-end edfoot"><span class="status" id="ed-status"></span><button class="btn" type="button" id="ed-cancel">Cancel·la</button><button class="btn primary" type="submit" id="ed-save">Desa i publica</button></div>
+  </form>`;
+  const syncSec=()=>{const ini=$("ed-sec").value==="iniciat";$("ed-prev").hidden=!ini;$("ed-dlbl").textContent=ini?"Mes d'inici":"Mes";};
+  $("ed-sec").onchange=syncSec; syncSec();
+  const status=$("ed-status");
+  const say=(t,err)=>{status.textContent=t;status.classList.toggle("err",!!err);};
+  const drawLists=()=>{
+    $("ed-docs").innerHTML=D.docs.map((f,i)=>`<div class="frow2"><div class="ic">PDF</div><label class="f">Nom del document<input class="inp" data-l="docs" data-i="${i}" data-k="nom" value="${esc(f.nom)}"></label><button class="btn danger sm" type="button" data-rm="docs" data-i="${i}">Treu</button></div>`).join("")||`<p class="hint">Cap document.</p>`;
+    $("ed-fotos").innerHTML=D.fotos.map((f,i)=>`<div class="frow2"><div class="ic"><img src="${esc(f.mini||f.src)}" alt=""></div><label class="f">Peu de foto<input class="inp" data-l="fotos" data-i="${i}" data-k="peu" value="${esc(f.peu)}" placeholder="Opcional"></label><button class="btn danger sm" type="button" data-rm="fotos" data-i="${i}">Treu</button></div>`).join("")||`<p class="hint">Cap foto.</p>`;
+    $("ed-vids").innerHTML=D.videos.map((v,i)=>`<div class="frow2"><div class="ic">${v.url?"WEB":"MP4"}</div><label class="f">${v.url?esc(v.url):"Nom del vídeo"}<input class="inp" data-l="videos" data-i="${i}" data-k="nom" value="${esc(v.nom)}"></label><button class="btn danger sm" type="button" data-rm="videos" data-i="${i}">Treu</button></div>`).join("")||`<p class="hint">Cap vídeo.</p>`;
+  };
+  drawLists();
+  B.querySelector("#edForm").addEventListener("input",e=>{const t=e.target;if(t.dataset.l)D[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;});
+  B.querySelector("#edForm").addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r){D[r.dataset.rm].splice(+r.dataset.i,1);drawLists();}});
+  $("ed-addDoc").onclick=()=>$("ed-docIn").click();
+  $("ed-addFoto").onclick=()=>$("ed-fotoIn").click();
+  $("ed-addVid").onclick=()=>$("ed-vidIn").click();
+  $("ed-docIn").onchange=async e=>{const fs=[...e.target.files];e.target.value="";busy++;
+    for(const [n,f] of fs.entries()){say(`Pujant PDF ${n+1} de ${fs.length}…`);
+      try{const r=await up(new Blob([await f.arrayBuffer()],{type:"application/pdf"}),"application/pdf");fresh.push(r.id);D.docs.push({src:"/_blob/"+r.id,nom:f.name.replace(/\.pdf$/i,"")});drawLists();}
+      catch(err){say(`${f.name}: ${upErr(err)}`,true);busy--;return;}}
+    busy--;say("PDF afegit. Recorda desar.");};
+  $("ed-fotoIn").onchange=async e=>{const fs=[...e.target.files];e.target.value="";busy++;
+    for(const [n,f] of fs.entries()){say(`Preparant i pujant foto ${n+1} de ${fs.length}…`);
+      try{const {im,u}=await loadImg(f);const big=await resized(im,1920,.85),mini=await resized(im,480,.78);URL.revokeObjectURL(u);
+        const r1=await up(big,"image/jpeg");fresh.push(r1.id);const r2=await up(mini,"image/jpeg");fresh.push(r2.id);
+        D.fotos.push({src:"/_blob/"+r1.id,mini:"/_blob/"+r2.id,peu:""});drawLists();}
+      catch(err){say(`${f.name}: ${err&&err.message==="decode"?"no es pot llegir aquesta imatge (prova en JPG)":upErr(err)}`,true);busy--;return;}}
+    busy--;say(`${fs.length} foto${fs.length==1?"":"s"} afegida${fs.length==1?"":"es"}. Recorda desar.`);};
+  $("ed-vidIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    if(f.size>20*1024*1024){say("El vídeo supera els 20 MB. Puja'l a YouTube i posa'n l'enllaç.",true);return;}
+    busy++;say("Pujant el vídeo…");
+    try{const type=/\.webm$/i.test(f.name)?"video/webm":"video/mp4";const r=await up(new Blob([await f.arrayBuffer()],{type}),type);fresh.push(r.id);D.videos.push({src:"/_blob/"+r.id,nom:f.name.replace(/\.(mp4|webm)$/i,"")});drawLists();say("Vídeo afegit. Recorda desar.");}
+    catch(err){say(`${f.name}: ${upErr(err)}`,true);}busy--;};
+  $("ed-addUrl").onclick=()=>{const u=$("ed-vurl").value.trim();if(!/^https?:\/\/\S+$/.test(u)){say("Escriu una adreça que comenci per https://",true);return;}
+    D.videos.push({url:u,nom:$("ed-vnom").value.trim()||"Mira el vídeo"});$("ed-vurl").value="";$("ed-vnom").value="";drawLists();say("Enllaç afegit. Recorda desar.");};
+  $("ed-cancel").onclick=closeOv;
+  B.querySelector("#edForm").addEventListener("submit",async e=>{e.preventDefault();
+    if(busy){say("Espera que acabin les pujades.",true);return;}
+    D.titol=$("ed-titol").value.trim();D.categoria=$("ed-cat").value.trim();D.mes=+$("ed-mes").value;D.any=+$("ed-any").value;D.descripcio=$("ed-desc").value.trim();
+    D.poble=$("ed-pob").value; if(!D.poble)delete D.poble;
+    D.seccio=$("ed-sec").value; if(D.seccio==="iniciat"){D.prevMes=+$("ed-pmes").value||0;D.prevAny=+$("ed-pany").value||0;}else{delete D.prevMes;delete D.prevAny;}
+    if(!D.titol||!D.categoria){say("Cal posar títol i categoria.",true);return;}
+    if($("ed-dest").checked)D.destacada=true;else delete D.destacada;
+    const S2=clone(S); if(D.destacada)S2.items.forEach(x=>{if(x.id!==D.id&&x.categoria===D.categoria&&x.poble===D.poble&&x.seccio===D.seccio)delete x.destacada;});
+    const ix=S2.items.findIndex(x=>x.id===D.id); if(ix>=0)S2.items[ix]=D; else S2.items.push(D);
+    $("ed-save").disabled=true; saved=true;
+    const ok=await publishState(S2,isNew?(D.seccio==="iniciat"?"Projecte publicat":"Actuació publicada"):"Canvis publicats",null,status);
+    if(!ok){saved=false;$("ed-save").disabled=false;}
+  });
+  $("ed-titol").focus();
+}
+/* ---------- Programa electoral ---------- */
+const linkedActs=p=>(p.actuacions||[]).map(id=>S.items.find(x=>x.id===id)).filter(Boolean);
+const linksHTML=p=>{const L=linkedActs(p);return L.length?`<div class="plinks">${L.map(a=>`<button type="button" class="plink" data-pact="act" data-id="${p.id}" data-aid="${a.id}">${a.fotos[0]?`<img src="${esc(a.fotos[0].mini||a.fotos[0].src)}" alt="" loading="lazy">`:'<i></i>'}<span>${esc(a.titol)}</span></button>`).join("")}</div>`:"";};
+const ambitDesc=a=>((S.config.ambits||{})[a]||"").trim();
+function ambitList(){const s=new Set(CATS);S.programa.forEach(p=>p.ambit&&s.add(p.ambit));return[...s];}
+function progFiltered(ignore){
+  const q=st.pq.trim().toLowerCase();
+  return S.programa.filter(p=>{
+    if(!inPoble(p))return false;
+    if(ignore!=="estat"&&st.pestat&&p.estat!==st.pestat)return false;
+    if(ignore!=="ambit"&&st.pambit&&p.ambit!==st.pambit)return false;
+    if(q&&!((p.proposta||"")+" "+(p.realitzacio||"")+" "+(p.anotacions||"")+" "+(p.ambit||"")+" "+(p.poble?pobleNom(p.poble):"")).toLowerCase().includes(q))return false;
+    return true;});
+}
+function renderPrograma(){
+  $("list").hidden=true;$("gal").hidden=true;$("prog").hidden=false;$("resH").textContent="Revisió del programa electoral 2023";
+  const nAct=[st.pq.trim(),st.pestat,st.pambit].filter(Boolean).length;
+  $("clearBtn").hidden=!nAct;$("fBadge").hidden=!nAct;$("fBadge").textContent=nAct;
+  // filter chips
+  const be=progFiltered("estat"), ce={}; be.forEach(p=>ce[p.estat]=(ce[p.estat]||0)+1);
+  $("pestats").innerHTML=`<button type="button" class="chip" data-e="" aria-pressed="${!st.pestat}">Tots els estats <span class="n">${be.length}</span></button>`+ESTATS.map(([k,l])=>`<button type="button" class="chip" data-e="${k}" aria-pressed="${st.pestat===k}"><span class="dot est-${k}"></span>${l} <span class="n">${ce[k]||0}</span></button>`).join("");
+  const ba=progFiltered("ambit"), ca={}; ba.forEach(p=>ca[p.ambit]=(ca[p.ambit]||0)+1);
+  $("pambits").innerHTML=`<button type="button" class="chip" data-a="" aria-pressed="${!st.pambit}">Tots els àmbits <span class="n">${ba.length}</span></button>`+ambitList().filter(a=>ca[a]||a===st.pambit).map(a=>`<button type="button" class="chip" data-a="${esc(a)}" aria-pressed="${st.pambit===a}"><span class="dot" style="background:${colorFor(a)}"></span>${esc(a)} <span class="n">${ca[a]||0}</span></button>`).join("");
+  const res=progFiltered(), all=S.programa.filter(inPoble), tot=all.length;
+  $("count").textContent=`${res.length} de ${tot} propostes · ${pobleNom(st.poble)}`;
+  const P=$("prog");
+  if(!tot){P.innerHTML=`<div class="empty" style="margin-top:12px"><h3>Encara no hi ha cap proposta</h3>${admin?"Activa el mode edició i fes servir «+ Nova proposta».":"Aviat s'hi publicarà la revisió del programa."}</div>`;return;}
+  // summary
+  const c={};all.forEach(p=>c[p.estat]=(c[p.estat]||0)+1);
+  const done=(c.feta||0)+(c.parcial||0);
+  const sum=!all.some(p=>p.estat)?`<div class="psum"><div class="psum-h"><b>${tot}</b><span>propostes del programa 2023. Aviat s'hi publicarà què s'ha fet de cadascuna.</span></div></div>`:`<div class="psum"><div class="psum-h"><b>${Math.round(done/tot*100)}%</b><span>de les ${tot} propostes fetes, totalment o en part</span></div>
+    <div class="pbar" role="img" aria-label="${ESTATS.map(([k,l])=>`${l}: ${c[k]||0}`).join(", ")}">${ESTATS.map(([k])=>c[k]?`<i class="est-${k}" style="flex:${c[k]}"></i>`:"").join("")}</div>
+    <div class="plegend">${ESTATS.map(([k,l])=>`<span><span class="dot est-${k}"></span>${l} <b>${c[k]||0}</b></span>`).join("")}</div></div>`;
+  const ed=admin&&editMode;
+  let pcur=null;
+  const rows=res.map(p=>{
+    let gh="";if(p.ambit!==pcur){pcur=p.ambit;const n=res.filter(x=>x.ambit===pcur).length;gh=`<tr class="pgroup" style="--c:${colorFor(pcur||"")}"><td colspan="3"><div class="pgh"><b>${esc(pcur||"Sense àmbit")}</b><span>${n} ${n===1?"proposta":"propostes"}</span></div>${ambitDesc(pcur)?`<p>${linkify(ambitDesc(pcur))}</p>`:""}</td></tr>`;}
+    const acts=ed?(st.confirmDel===p.id?`<div class="admin-acts"><span class="count">Segur?</span><button class="btn danger-fill sm" data-pact="del" data-id="${p.id}">Sí, elimina</button><button class="btn sm" data-pact="nodel">No</button></div>`
+      :`<div class="admin-acts"><button class="btn sm" data-pact="edit" data-id="${p.id}">Edita</button><button class="btn danger sm" data-pact="askdel" data-id="${p.id}">Elimina</button></div>`):"";
+    const r=`<tr><td data-h="Proposta 2023"><div class="pcell"><div class="meta">${p.ambit?`<span class="cat"><span class="dot" style="background:${colorFor(p.ambit)}"></span>${esc(p.ambit)}</span>`:""}${p.exemple?'<span class="tag">EXEMPLE</span>':""}</div><div class="prop">${linkify(p.proposta||"")}</div><span class="pill est-${p.estat||"none"}">${estatNom(p.estat)}</span>${acts}</div></td>
+      <td data-h="Realització">${p.realitzacio?linkify(p.realitzacio):(linkedActs(p).length?"":'<span class="count">—</span>')}${linksHTML(p)}</td>
+      <td data-h="Anotacions">${p.anotacions?linkify(p.anotacions):'<span class="count">—</span>'}</td></tr>`;return gh+r;}).join("");
+  P.innerHTML=sum+(res.length?`<div class="tblwrap"><table class="ptable"><thead><tr><th scope="col">Proposta 2023</th><th scope="col">Realització</th><th scope="col">Anotacions</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    :`<div class="empty" style="margin-top:12px"><h3>Cap proposta coincideix amb els filtres</h3>Prova un altre estat o àmbit.</div>`);
+}
+function openPropEditor(p){
+  const isNew=!p; const D=p?clone(p):{id:uid(),ambit:"",poble:st.poble||"",estat:"",proposta:"",realitzacio:"",anotacions:""};
+  openOv(isNew?"Nova proposta del programa":"Edita la proposta"); editorOpen=true; onCloseOv=()=>{editorOpen=false;};
+  const B=$("ovBody");
+  B.innerHTML=`<form class="ed" id="pForm" novalidate><section>
+    <div class="grid4"><label class="f" style="grid-column:1/-1"${POBLES.length<2?" hidden":""}>Poble<select class="inp" id="p-pob">${pobleOpts(D.poble||st.poble)}</select></label><label class="f" style="grid-column:span 2">Àmbit<input class="inp" id="p-amb" list="p-ambs" value="${esc(D.ambit)}" placeholder="Tria o escriu"></label>
+    <label class="f" style="grid-column:span 2">Estat<select class="inp" id="p-est"><option value=""${!D.estat?" selected":""}>Pendent de revisar</option>${ESTATS.map(([k,l])=>`<option value="${k}"${D.estat===k?" selected":""}>${l}</option>`).join("")}</select></label></div>
+    <datalist id="p-ambs">${ambitList().map(a=>`<option value="${esc(a)}">`).join("")}</datalist>
+    <label class="f">Proposta 2023<textarea class="inp" id="p-prop" rows="3">${esc(D.proposta)}</textarea></label>
+    <label class="f">Actuacions que hi corresponen<select class="inp" id="p-acts" multiple size="8">${[...new Set(S.items.map(x=>x.categoria))].sort((a,b)=>catIdx(a)-catIdx(b)).map(c=>`<optgroup label="${esc(c||"Sense àmbit")}">${S.items.filter(x=>x.categoria===c).sort((a,b)=>key(b)-key(a)).map(x=>`<option value="${x.id}"${(D.actuacions||[]).includes(x.id)?" selected":""}>${esc(x.titol)} · ${esc(dLong(x))}</option>`).join("")}</optgroup>`).join("")}</select><span class="hint">Mantén premut Ctrl (o Cmd al Mac) per triar-ne més d'una. Les seves fotos sortiran al costat de la proposta.</span></label>
+    <label class="f">Realització<textarea class="inp" id="p-real" rows="4" placeholder="Què s'ha fet">${esc(D.realitzacio)}</textarea></label>
+    <label class="f">Anotacions<textarea class="inp" id="p-ano" rows="3" placeholder="Per què no s'ha fet, què falta, canvis respecte a la proposta…">${esc(D.anotacions)}</textarea></label>
+    <p class="hint">Per posar un enllaç, enganxa l'adreça (https://…) o escriu [text que es veu](https://adreça).</p>
+  </section><div class="row-end edfoot"><span class="status" id="p-s"></span><button class="btn" type="button" id="p-c">Cancel·la</button><button class="btn primary" type="submit" id="p-save">Desa i publica</button></div></form>`;
+  $("p-c").onclick=closeOv;
+  $("pForm").addEventListener("submit",async e=>{e.preventDefault();
+    D.poble=$("p-pob").value;if(!D.poble)delete D.poble;D.ambit=$("p-amb").value.trim();D.estat=$("p-est").value;if(!D.estat)delete D.estat;D.actuacions=[...$("p-acts").selectedOptions].map(o=>o.value);if(!D.actuacions.length)delete D.actuacions;D.proposta=$("p-prop").value.trim();D.realitzacio=$("p-real").value.trim();D.anotacions=$("p-ano").value.trim();
+    if(!D.proposta){$("p-s").textContent="Cal escriure la proposta.";$("p-s").classList.add("err");return;}
+    const S2=clone(S);const ix=S2.programa.findIndex(x=>x.id===D.id);if(ix>=0)S2.programa[ix]=D;else S2.programa.push(D);
+    $("p-save").disabled=true;const ok=await publishState(S2,isNew?"Proposta publicada":"Canvis publicats",null,$("p-s"));if(!ok)$("p-save").disabled=false;});
+  $("p-prop").focus();
+}
+function openConfig(){
+  openOv("Textos de la pàgina"); editorOpen=true; onCloseOv=()=>{editorOpen=false;};
+  const B=$("ovBody");
+  B.innerHTML=`<form class="ed" id="cfgForm"><section>
+    <label class="f">Etiqueta sobre el títol<input class="inp" id="cfg-k" value="${esc(S.config.kicker||"")}" placeholder="Ex.: Riuclar · 2023 – 2027"></label>
+    <label class="f">Títol de la capçalera<input class="inp" id="cfg-t" value="${esc(S.config.titol||"")}"><span class="hint">Posa entre asteriscs les paraules que han de sortir en taronja. Ex.: Fent *poble*</span></label>
+    <label class="f">Text d'introducció<textarea class="inp" id="cfg-i" rows="3">${esc(S.config.intro||"")}</textarea></label>
+    <div class="grid2"><label class="f">Nom de qui signa<input class="inp" id="cfg-sn" value="${esc(S.config.signNom||"")}" placeholder="Nom i cognoms"></label>
+    <label class="f">Càrrec<input class="inp" id="cfg-sc" value="${esc(S.config.signCarrec||"")}" placeholder="Ex.: Alcaldable"></label></div>
+    <label class="f">Peu de pàgina<input class="inp" id="cfg-p" value="${esc(S.config.peu||"")}"></label>
+    <label class="f">Enllaç del formulari de propostes<input class="inp" id="cfg-fu" type="url" value="${esc(S.config.formUrl||"")}" placeholder="https://docs.google.com/forms/…"><span class="hint">Si el deixes buit, la secció de propostes no es mostra.</span></label>
+    <label class="f">Enllaç del full de respostes<input class="inp" id="cfg-ru" type="url" value="${esc(S.config.respostesUrl||"")}" placeholder="https://docs.google.com/spreadsheets/…"><span class="hint">L'obre el botó «Propostes rebudes» del mode edició. El full és privat del teu compte de Google.</span></label>
+    <div class="frow2"><div class="ic" id="cfg-lprev">${S.config.logo?`<img src="${esc(S.config.logo)}" alt="" style="object-fit:contain">`:"—"}</div><span class="nm">Logotip de la capçalera (PNG, JPG o SVG)</span><span class="row-end"><button class="btn sm" type="button" id="cfg-lup">Puja logotip</button><button class="btn danger sm" type="button" id="cfg-lrm">Treu</button></span></div>
+    <input type="file" id="cfg-lin" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+    <div class="frow2"><div class="ic" id="cfg-hprev">${S.config.portada?`<img src="${esc(S.config.portada)}" alt="">`:"—"}</div><span class="nm">Foto de portada (opcional, horitzontal). Es mostra enfosquida darrere del títol.</span><span class="row-end"><button class="btn sm" type="button" id="cfg-hup">Puja foto</button><button class="btn danger sm" type="button" id="cfg-hrm">Treu</button></span></div>
+    <input type="file" id="cfg-hin" accept="image/png,image/jpeg,image/webp" hidden>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="cfg-d"${S.config.demo?" checked":""}> Mostra l'avís de versió de demostració</label>
+  </section><section><h3>Presentació dels àmbits</h3><p class="hint">Text breu que surt sota el nom de cada àmbit, a les actuacions i al programa. Si el deixes buit, no surt res.</p>
+    ${CATS.map((c,i)=>`<label class="f">${esc(c)}<textarea class="inp" rows="2" data-amb="${esc(c)}">${esc((S.config.ambits||{})[c]||"")}</textarea></label>`).join("")}
+  </section><div class="row-end edfoot"><span class="status" id="cfg-s"></span><button class="btn" type="button" id="cfg-c">Cancel·la</button><button class="btn primary" type="submit">Desa i publica</button></div></form>`;
+  $("cfg-c").onclick=closeOv;
+  let logo=S.config.logo||"";
+  $("cfg-lup").onclick=()=>$("cfg-lin").click();
+  $("cfg-lrm").onclick=()=>{logo="";$("cfg-lprev").textContent="—";};
+  $("cfg-lin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("cfg-s").textContent="Pujant el logotip…";
+    try{const type=f.type||"image/png";const r=await up(f,type);logo="/_blob/"+r.id;$("cfg-lprev").innerHTML=`<img src="${esc(logo)}" alt="" style="object-fit:contain">`;$("cfg-s").textContent="Logotip pujat. Recorda desar.";}
+    catch(err){$("cfg-s").textContent="Logotip: "+upErr(err);$("cfg-s").classList.add("err");}};
+  let portada=S.config.portada||"";
+  $("cfg-hup").onclick=()=>$("cfg-hin").click();
+  $("cfg-hrm").onclick=()=>{portada="";$("cfg-hprev").textContent="—";};
+  $("cfg-hin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("cfg-s").textContent="Pujant la foto…";
+    try{const {im,u}=await loadImg(f);const b=await resized(im,1920,.85);URL.revokeObjectURL(u);const r=await up(b,"image/jpeg");portada="/_blob/"+r.id;$("cfg-hprev").innerHTML=`<img src="${esc(portada)}" alt="">`;$("cfg-s").textContent="Foto pujada. Recorda desar.";}
+    catch(err){$("cfg-s").textContent="Foto: "+upErr(err);$("cfg-s").classList.add("err");}};
+  $("cfgForm").addEventListener("submit",e=>{e.preventDefault();const S2=clone(S);S2.config.ambits={};document.querySelectorAll("[data-amb]").forEach(t=>{const v=t.value.trim();if(v)S2.config.ambits[t.dataset.amb]=v;});S2.config.logo=logo;S2.config.portada=portada;S2.config.signNom=$("cfg-sn").value.trim();S2.config.signCarrec=$("cfg-sc").value.trim();S2.config.kicker=$("cfg-k").value.trim();S2.config.peu=$("cfg-p").value.trim();S2.config.titol=$("cfg-t").value.trim();S2.config.intro=$("cfg-i").value.trim();S2.config.demo=$("cfg-d").checked;S2.config.formUrl=$("cfg-fu").value.trim();S2.config.respostesUrl=$("cfg-ru").value.trim();publishState(S2,"Textos actualitzats",null,$("cfg-s"));});
+}
+
+/* ---------- Boot ---------- */
+applyConfig(); fillSelects(); render();
+const pending=ss.get("arxiu-toast"); if(pending){ss.del("arxiu-toast");toast(pending);}
+/* Demo: read-only. Edit mode is never enabled. */
+})();
+</script>
+
+<div style="text-align:center;font:13px/1.4 system-ui,sans-serif;padding:14px 16px 22px;color:#5f554d">Fent poble és una solució de <a href="https://davidgc.cat/" style="color:inherit">DavidGC</a></div>
+</body></html>
